@@ -1,195 +1,107 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Boosters Ferroverse</title>
-
+<title>Boosters</title>
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
 }
-
-header{
-background:#1f3b8f;
-padding:20px;
-}
-
-main{
-padding:30px;
-max-width:1200px;
-margin:auto;
-}
-
-.cards{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:20px;
-}
-
-.card{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-width:260px;
-text-align:center;
-box-shadow:0 0 15px rgba(0,0,0,0.3);
-}
-
-.booster{
-font-size:60px;
-}
-
-a{
-color:#60a5fa;
-font-weight:bold;
-text-decoration:none;
-}
-
-button{
-
-background:#2563eb;
-
-color:white;
-
-border:none;
-
-padding:10px 20px;
-
-border-radius:10px;
-
-cursor:pointer;
-
-font-size:16px;
-
-}
-
-button:hover{
-
-background:#1d4ed8;
-
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#f59e0b,#b45309);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.booster{border-left:6px solid var(--orange);transition:transform .2s}
+.booster:hover{transform:translateY(-3px)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-commun{background:#64748b}
+.b-rare{background:var(--bleu)}
+.b-epique{background:var(--violet)}
+.b-legend{background:var(--orange);color:#000}
+.btn{padding:10px 18px;border-radius:10px;font-weight:bold;text-decoration:none;color:white;background:var(--orange);display:inline-block;margin-top:10px}
+.btn:hover{background:#d97706}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
-
 </head>
-
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="collection.html">🎴 Collection</a>
+<a href="boosters.html" class="active">🎁 Boosters</a>
+</nav>
+
 <header>
-
-<h1>🎁 Boosters Ferroverse</h1>
-
-<a href="index.html">⬅ Retour à l'accueil</a>
-
+<h1>🎁 Boosters</h1>
+<p>Ouvre des boosters pour découvrir de nouvelles cartes.</p>
 </header>
 
 <main>
 
-<div class="cards">
-
 <div class="card">
-
-<div class="booster">🚂</div>
-
-<h2>Booster Auvergne</h2>
-
-<p>
-
-Contient :
-
-Gerzat
-
-BB26000
-
-AGC
-
-Conducteur TER
-
-</p>
-
-<button>Ouvrir</button>
-
+<h2>🧭 À propos</h2>
+<p>Les boosters te permettent de découvrir de nouvelles cartes aléatoirement. Chaque booster contient un certain nombre de cartes, avec des raretés différentes.</p>
 </div>
 
-<div class="card">
+<div class="grid">
 
-<div class="booster">🚄</div>
-
-<h2>Booster TGV</h2>
-
-<p>
-
-TGV Sud-Est
-
-Duplex
-
-Euroduplex
-
-TGV-M
-
-</p>
-
-<button>Ouvrir</button>
-
+<div class="card booster">
+<span class="badge b-commun">COMMUN</span>
+<h3>Booster Standard</h3>
+<p>3 cartes, majorité de communes.</p>
+<a class="btn" href="#">Ouvrir</a>
 </div>
 
-<div class="card">
-
-<div class="booster">⚙️</div>
-
-<h2>Booster Infrastructure</h2>
-
-<p>
-
-U26
-
-IRIS320
-
-Optimas
-
-Draisine
-
-</p>
-
-<button>Ouvrir</button>
-
+<div class="card booster">
+<span class="badge b-rare">RARE</span>
+<h3>Booster Premium</h3>
+<p>5 cartes, chances de rares accrues.</p>
+<a class="btn" href="#">Ouvrir</a>
 </div>
 
-<div class="card">
+<div class="card booster">
+<span class="badge b-epique">ÉPIQUE</span>
+<h3>Booster Épique</h3>
+<p>5 cartes, chances d'épiques garanties.</p>
+<a class="btn" href="#">Ouvrir</a>
+</div>
 
-<div class="booster">🏛️</div>
-
-<h2>Booster Histoire</h2>
-
-<p>
-
-1938
-
-1981
-
-2007
-
-Records SNCF
-
-</p>
-
-<button>Ouvrir</button>
-
+<div class="card booster">
+<span class="badge b-legend">LÉGENDAIRE</span>
+<h3>Booster Légendaire</h3>
+<p>5 cartes, chances de légendaires garanties.</p>
+<a class="btn" href="#">Ouvrir</a>
 </div>
 
 </div>
 
 </main>
 
-</body>
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
 
+</body>
 </html>
