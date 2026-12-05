@@ -1,1 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engins historiques</title>
+<style>
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+nav a.active{background:#1d4ed8}
+header{background:linear-gradient(135deg,#1d4ed8,#0b2a6b);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filtres button{background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
+.filtres button.active{background:var(--bleu);border-color:var(--bleu)}
+.search{width:100%;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;color:white;font-family:inherit;margin-bottom:20px}
+.search:focus{outline:none;border-color:var(--bleu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.engin{background:var(--carte);padding:20px;border-radius:16px;border-left:6px solid var(--rouge);opacity:0.85;transition:transform .2s}
+.engin:hover{transform:translateY(-3px)}
+.engin.debloque{border-left-color:var(--vert);opacity:1}
+.engin.cache{display:none}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-vapeur{background:#78350f}
+.b-elec{background:var(--bleu)}
+.b-diesel{background:#92400e}
+.b-tgv{background:var(--rouge)}
+.b-regional{background:var(--violet)}
+.b-fret{background:var(--orange);color:#000}
+.b-infra{background:var(--teal)}
+.aconfirmer{font-size:12px;color:var(--orange);font-style:italic}
+.progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
+.fill{background:var(--vert);height:18px;transition:width .3s}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins AURA</a>
+<a href="engins-historiques.html" class="active">🕰️ Historiques</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+</nav>
+
+<header>
+<h1>🕰️ Engins historiques</h1>
+<p>Du rail à la grande vitesse : les engins emblématiques du ferroviaire français.</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>📊 Progression</h2>
+<p><span id="compteur">0</span> engins découverts sur <span id="total">0</span></p>
+<div class="progress"><div class="fill" id="barre" style="width:0%"></div></div>
+</div>
+
+<input type="text" class="search" id="recherche" placeholder="🔍 Rechercher un engin (ex : CC 7100, TGV, 141 R)" oninput="filtrer()">
+
+<div class="filtres">
+<button class="active" onclick="setFiltre('tous',this)">Tous</button>
+<button onclick="setFiltre('vapeur',this)">🚂 Vapeur</button>
+<button onclick="setFiltre('elec',this)">⚡ Électrique</button>
+<button onclick="setFiltre('diesel',this)">🛢️ Diesel</button>
+<button onclick="setFiltre('tgv',this)">🚄 TGV</button>
+<button onclick="setFiltre('regional',this)">🚃 Régional</button>
+<button onclick="setFiltre('fret',this)">📦 Fret</button>
+<button onclick="setFiltre('infra',this)">⚙️ Infrastructure</button>
+</div>
+
+<div class="grid" id="grille"></div>
+
+</main>
+
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
+<script>
+const engins=[
+{nom:"141 R",type:"vapeur",badge:"b-vapeur",label:"VAPEUR",desc:"Locomotive à vapeur unifiée, en service à la SNCF de 1945 à 1974.",verifie:true},
+{nom:"231 E",type:"vapeur",badge:"b-vapeur",label:"VAPEUR",desc:"Pacific de la SNCF, emblématique de l'entre-deux-guerres et de l'après-guerre.",verifie:false},
+{nom:"2D2 9100",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive électrique emblématique des années 1950, surnommée « Batteuse ».",verifie:true},
+{nom:"CC 7100",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Série de 58 locomotives livrées entre 1952 et 1955, liée à l'électrification Paris–Lyon.",verifie:true},
+{nom:"BB 9200",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Série de 92 locomotives livrées de 1957 à 1964, traction de grands trains sous 1 500 V.",verifie:true},
+{nom:"CC 6500",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive puissante mise en service à la fin des années 1960.",verifie:true},
+{nom:"BB 7200",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive à courant continu, dérivée de la famille des BB 15000/22200.",verifie:true},
+{nom:"BB 15000",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive monophasée 25 kV, livrée entre 1972 et 1978.",verifie:true},
+{nom:"BB 22200",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive bicourant, famille technique commune aux BB 7200 et BB 15000.",verifie:true},
+{nom:"BB 67000",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Locomotive diesel très répandue sur le réseau français.",verifie:false},
+{nom:"BB 67400",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Version évoluée des BB 67000.",verifie:false},
+{nom:"CC 72000",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Locomotive diesel de ligne, puissante.",verifie:false},
+{nom:"BB 75000",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Locomotive diesel moderne.",verifie:false},
+{nom:"TGV Atlantique",type:"tgv",badge:"b-tgv",label:"TGV",desc:"Rames mises en service à partir de 1989 avec la LGV Atlantique ; 105 rames construites entre 1988 et 1992.",verifie:true},
+{nom:"TGV Duplex",type:"tgv",badge:"b-tgv",label:"TGV",desc:"Rame à deux niveaux, mise en service à partir de 1995.",verifie:true},
+{nom:"TGV POS",type:"tgv",badge:"b-tgv",label:"TGV",desc:"Rame pour l'axe Paris–Alsace–Allemagne, mise en service en 2007.",verifie:true},
+{nom:"Z 2",type:"regional",badge:"b-regional",label:"RÉGIONAL",desc:"Automotrice régionale historique.",verifie:false},
+{nom:"Z 2N",type:"regional",badge:"b-regional",label:"RÉGIONAL",desc:"Automotrice régionale.",verifie:false},
+{nom:"Regiolis",type:"regional",badge:"b-regional",label:"RÉGIONAL",desc:"Automotrice régionale moderne TER.",verifie:false},
+{nom:"BB 27000",type:"fret",badge:"b-fret",label:"FRET",desc:"Locomotive électrique de fret.",verifie:false},
+{nom:"BB 37000",type:"fret",badge:"b-fret",label:"FRET",desc:"Locomotive électrique de fret.",verifie:false},
+{nom:"Prima",type:"fret",badge:"b-fret",label:"FRET",desc:"Famille de locomotives de fret modernes.",verifie:false},
+{nom:"U26",type:"infra",badge:"b-infra",label:"INFRA",desc:"Engin de maintenance de la voie.",verifie:false},
+{nom:"Optimas",type:"infra",badge:"b-infra",label:"INFRA",desc:"Engin de maintenance de la caténaire.",verifie:false},
+{nom:"IRIS 320",type:"infra",badge:"b-infra",label:"INFRA",desc:"Rame de mesure à grande vitesse.",verifie:false},
+{nom:"Mauzin",type:"infra",badge:"b-infra",label:"INFRA",desc:"Véhicule de mesure de la voie.",verifie:false}
+];
+
+let filtreActif='tous';
+
+function getCartes(){
+try{return JSON.parse(localStorage.getItem('ferroverse_cartes'))||[]}catch(e){return[]}
+}
+
+function afficher(){
+const debloquees=getCartes();
+const grille=document.getElementById('grille');
+grille.innerHTML='';
+const q=document.getElementById('recherche').value.toLowerCase();
+engins.forEach(e=>{
+const okFiltre=filtreActif==='tous'||e.type===filtreActif;
+const okRecherche=e.nom.toLowerCase().includes(q)||e.desc.toLowerCase().includes(q);
+if(!okFiltre||!okRecherche)return;
+const estDebloque=debloquees.includes(e.nom);
+const div=document.createElement('div');
+div.className='engin'+(estDebloque?' debloque':'');
+div.innerHTML=`<span class="badge ${e.badge}">${e.label}</span><h3>${estDebloque?'✅ ':'🔒 '}${e.nom}</h3><p>${e.desc}</p>${e.verifie?'':'<p class="aconfirmer">à confirmer</p>'}`;
+grille.appendChild(div);
+});
+const n=engins.filter(e=>debloquees.includes(e.nom)).length;
+document.getElementById('compteur').textContent=n;
+document.getElementById('total').textContent=engins.length;
+document.getElementById('barre').style.width=(n/engins.length*100)+'%';
+}
+
+function setFiltre(type,btn){
+filtreActif=type;
+document.querySelectorAll('.filtres button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+afficher();
+}
+
+afficher();
+</script>
+
+</body>
+</html>
