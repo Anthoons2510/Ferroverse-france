@@ -27,9 +27,8 @@ h1{margin:0;font-size:2rem}
 main{max-width:1200px;margin:auto;padding:25px}
 .card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.carte{border-left:6px solid var(--violet);transition:transform .2s}
+.carte{border-left:6px solid var(--vert);transition:transform .2s;background:var(--carte);padding:20px;border-radius:16px}
 .carte:hover{transform:translateY(-3px)}
-.carte.debloquee{border-left-color:var(--vert)}
 a{color:var(--lien);text-decoration:none;font-weight:bold}
 .badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
 .b-voy{background:var(--violet)}
@@ -39,6 +38,7 @@ a{color:var(--lien);text-decoration:none;font-weight:bold}
 .b-gc{background:var(--teal)}
 .progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
 .fill{background:var(--vert);height:18px}
+.vide{text-align:center;color:#94a3b8;padding:40px}
 footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 @media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
@@ -63,180 +63,15 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 
 <div class="card">
 <h2>📊 Progression totale</h2>
-<p>3 cartes découvertes sur 28</p>
-<div class="progress"><div class="fill" style="width:11%"></div></div>
+<p id="compteur">0 carte découverte sur 28</p>
+<div class="progress"><div class="fill" id="barre" style="width:0%"></div></div>
 </div>
 
-<div class="grid">
+<div class="grid" id="grille"></div>
 
-<div class="card carte debloquee">
-<span class="badge b-infra">INFRA</span>
-<h3>Opérateur Vérificateur Levage</h3>
-<p>C2MI Gerzat.</p>
-</div>
-
-<div class="card carte debloquee">
-<span class="badge b-infra">INFRA</span>
-<h3>U26</h3>
-<p>C2MI Gerzat.</p>
-</div>
-
-<div class="card carte debloquee">
-<span class="badge b-infra">INFRA</span>
-<h3>Optimas Caténaire</h3>
-<p>C2MI Gerzat.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>Grue de Draisine</h3>
-<p>C2MI Gerzat.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>Nacelle Ferroviaire</h3>
-<p>C2MI Gerzat.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>Règle GEISMAR</h3>
-<p>C2MI Gerzat.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>Avertisseur Sonore GP</h3>
-<p>C2MI Gerzat.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>Atelier C2MI</h3>
-<p>C2MI Gerzat.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Technicentre TER AURA</h3>
-<p>Clermont-Ferrand.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-gc">GARES</span>
-<h3>Gare de Clermont-Ferrand</h3>
-<p>Clermont-Ferrand.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>Infrapôle Auvergne-Nivernais</h3>
-<p>Clermont-Ferrand.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis</h3>
-<p>Clermont-Ferrand.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-gc">GARES</span>
-<h3>Gare de Lyon Part-Dieu</h3>
-<p>Lyon.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-gc">GARES</span>
-<h3>Gare de Lyon Perrache</h3>
-<p>Lyon.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Technicentre TGV</h3>
-<p>Lyon.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>LGV Sud-Est</h3>
-<p>Lyon.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>Lyon-Mouche</h3>
-<p>Lyon.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Technicentre AURA</h3>
-<p>Vénissieux.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-fret">FRET</span>
-<h3>Triage de Vénissieux</h3>
-<p>Vénissieux.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-fret">FRET</span>
-<h3>Transport combiné</h3>
-<p>Vénissieux.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-gc">GARES</span>
-<h3>Gare de Vénissieux</h3>
-<p>Vénissieux.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Technicentre AURA</h3>
-<p>Chambéry.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-gc">GARES</span>
-<h3>Gare de Chambéry – Challes-les-Eaux</h3>
-<p>Chambéry.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis</h3>
-<p>Chambéry.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-gc">GARES</span>
-<h3>Gare d'Ambérieu-en-Bugey</h3>
-<p>Ambérieu-en-Bugey.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>Nœud ferroviaire</h3>
-<p>Ambérieu-en-Bugey.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-fret">FRET</span>
-<h3>Ancien chantier matériel fret</h3>
-<p>Ambérieu-en-Bugey.</p>
-</div>
-
-<div class="card carte">
-<span class="badge b-infra">INFRA</span>
-<h3>Ligne Ambérieu – Culoz</h3>
-<p>Ambérieu-en-Bugey.</p>
-</div>
-
+<div id="vide" class="vide" style="display:none">
+<p>Aucune carte débloquée pour l'instant. Ouvre un booster pour commencer !</p>
+<a href="boosters.html" class="btn" style="padding:10px 18px;border-radius:10px;background:var(--orange);color:white;text-decoration:none;display:inline-block;margin-top:10px">🎁 Ouvrir un booster</a>
 </div>
 
 </main>
@@ -244,6 +79,65 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <footer>
 <p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
 </footer>
+
+<script>
+const catalogue=[
+{nom:"Opérateur Vérificateur Levage",badge:"b-infra",label:"INFRA",site:"C2MI Gerzat"},
+{nom:"U26",badge:"b-infra",label:"INFRA",site:"C2MI Gerzat"},
+{nom:"Optimas Caténaire",badge:"b-infra",label:"INFRA",site:"C2MI Gerzat"},
+{nom:"Grue de Draisine",badge:"b-infra",label:"INFRA",site:"C2MI Gerzat"},
+{nom:"Nacelle Ferroviaire",badge:"b-infra",label:"INFRA",site:"C2MI Gerzat"},
+{nom:"Règle GEISMAR",badge:"b-infra",label:"INFRA",site:"C2MI Gerzat"},
+{nom:"Avertisseur Sonore GP",badge:"b-infra",label:"INFRA",site:"C2MI Gerzat"},
+{nom:"Atelier C2MI",badge:"b-infra",label:"INFRA",site:"C2MI Gerzat"},
+{nom:"Technicentre TER AURA",badge:"b-voy",label:"MATÉRIEL",site:"Clermont-Ferrand"},
+{nom:"Gare de Clermont-Ferrand",badge:"b-gc",label:"GARES",site:"Clermont-Ferrand"},
+{nom:"Infrapôle Auvergne-Nivernais",badge:"b-infra",label:"INFRA",site:"Clermont-Ferrand"},
+{nom:"Regiolis",badge:"b-voy",label:"MATÉRIEL",site:"Clermont-Ferrand"},
+{nom:"Gare de Lyon Part-Dieu",badge:"b-gc",label:"GARES",site:"Lyon"},
+{nom:"Gare de Lyon Perrache",badge:"b-gc",label:"GARES",site:"Lyon"},
+{nom:"Technicentre TGV",badge:"b-voy",label:"MATÉRIEL",site:"Lyon"},
+{nom:"LGV Sud-Est",badge:"b-infra",label:"INFRA",site:"Lyon"},
+{nom:"Lyon-Mouche",badge:"b-infra",label:"INFRA",site:"Lyon"},
+{nom:"Technicentre AURA",badge:"b-voy",label:"MATÉRIEL",site:"Vénissieux"},
+{nom:"Triage de Vénissieux",badge:"b-fret",label:"FRET",site:"Vénissieux"},
+{nom:"Transport combiné",badge:"b-fret",label:"FRET",site:"Vénissieux"},
+{nom:"Gare de Vénissieux",badge:"b-gc",label:"GARES",site:"Vénissieux"},
+{nom:"Gare de Chambéry – Challes-les-Eaux",badge:"b-gc",label:"GARES",site:"Chambéry"},
+{nom:"Ligne de Culoz à Modane",badge:"b-infra",label:"INFRA",site:"Chambéry"},
+{nom:"Gare d'Ambérieu-en-Bugey",badge:"b-gc",label:"GARES",site:"Ambérieu-en-Bugey"},
+{nom:"Nœud ferroviaire",badge:"b-infra",label:"INFRA",site:"Ambérieu-en-Bugey"},
+{nom:"Ancien chantier matériel fret",badge:"b-fret",label:"FRET",site:"Ambérieu-en-Bugey"},
+{nom:"Ligne Ambérieu – Culoz",badge:"b-infra",label:"INFRA",site:"Ambérieu-en-Bugey"},
+{nom:"IRIS 320",badge:"b-infra",label:"INFRA",site:"Infrastructure"}
+];
+
+function getCartes(){
+try{return JSON.parse(localStorage.getItem('ferroverse_cartes'))||[]}catch(e){return[]}
+}
+
+function afficher(){
+const debloquees=getCartes();
+const grille=document.getElementById('grille');
+grille.innerHTML='';
+const uniques=[...new Set(debloquees)];
+uniques.forEach(nom=>{
+const c=catalogue.find(x=>x.nom===nom);
+if(!c)return;
+const div=document.createElement('div');
+div.className='carte';
+div.innerHTML=`<span class="badge ${c.badge}">${c.label}</span><h3>${c.nom}</h3><p>${c.site}</p>`;
+grille.appendChild(div);
+});
+const total=28;
+const n=uniques.length;
+document.getElementById('compteur').textContent=`${n} carte${n>1?'s':''} découverte${n>1?'s':''} sur ${total}`;
+document.getElementById('barre').style.width=(n/total*100)+'%';
+document.getElementById('vide').style.display=n===0?'block':'none';
+}
+
+afficher();
+</script>
 
 </body>
 </html>
