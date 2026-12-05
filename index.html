@@ -1,292 +1,136 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>FERROVERSE FRANCE</title>
-
 <style>
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#08111f;
-color:white;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--carte2:#22304d;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
 }
-
-header{
-background:#1f3b8f;
-padding:20px;
-}
-
-h1{
-margin:0;
-}
-
-nav{
-margin-top:15px;
-display:flex;
-gap:15px;
-flex-wrap:wrap;
-}
-
-nav a{
-color:white;
-font-weight:bold;
-text-decoration:none;
-padding:8px 12px;
-background:#1c2940;
-border-radius:10px;
-}
-
-.hero{
-padding:40px;
-text-align:center;
-}
-
-.stats{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:20px;
-margin-top:30px;
-}
-
-.stat{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-min-width:180px;
-}
-
-.section-title{
-text-align:center;
-margin-top:60px;
-margin-bottom:20px;
-}
-
-.cards{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:20px;
-padding:20px;
-}
-
-.card{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-width:260px;
-box-shadow:0 0 15px rgba(0,0,0,0.3);
-}
-
-.badge{
-display:inline-block;
-padding:5px 10px;
-border-radius:10px;
-font-weight:bold;
-margin-bottom:10px;
-}
-
-.rare{
-background:#3b82f6;
-}
-
-.epic{
-background:#8b5cf6;
-}
-
-.legend{
-background:#f59e0b;
-color:black;
-}
-
-footer{
-margin-top:60px;
-padding:20px;
-text-align:center;
-color:#94a3b8;
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+nav .active{background:#1d4ed8;color:white}
+header{background:linear-gradient(135deg,#1f3b8f,#0b2a6b);padding:50px 20px;text-align:center}
+h1{margin:0;font-size:2.2rem}
+header p{max-width:700px;margin:15px auto 0;color:#cbd5e1}
+main{max-width:1200px;margin:auto;padding:25px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:25px}
+.stat{background:var(--carte);padding:20px;border-radius:16px;text-align:center}
+.stat h3{margin:0;font-size:1.8rem;color:var(--vert)}
+.progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
+.fill{background:var(--vert);height:18px}
+.section-title{text-align:center;margin:40px 0 15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--carte);padding:20px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.rare{background:var(--bleu)}
+.epic{background:var(--violet)}
+.legend{background:var(--orange);color:#000}
+.cta{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.btn{padding:14px 22px;border-radius:12px;font-weight:bold;text-decoration:none;color:white}
+.btn-vert{background:var(--vert);color:#06210f}
+.btn-bleu{background:var(--bleu)}
+.btn-violet{background:var(--violet)}
+footer{margin-top:50px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.7rem}}
 </style>
-
 </head>
-
 <body>
 
-<header>
-
-<h1>🚂 FERROVERSE FRANCE</h1>
-
 <nav>
-
-<a href="index.html">🏠 Accueil</a>
-
+<a href="index.html" class="active">🏠 Accueil</a>
 <a href="ferrodex.html">📚 Ferrodex</a>
-
 <a href="carte-france.html">🗺️ France</a>
-
 <a href="collection.html">🎴 Collection</a>
-
 <a href="boosters.html">🎁 Boosters</a>
-
 <a href="succes.html">🏆 Succès</a>
-
 <a href="histoire.html">📜 Histoire</a>
-
 <a href="legendes.html">⭐ Légendes</a>
-
 <a href="infrastructure.html">⚙️ Infrastructure</a>
-
 </nav>
 
+<header>
+<h1>🚂 FERROVERSE FRANCE</h1>
+<p>Explorez les métiers SNCF, les infrastructures, les locomotives légendaires et 200 ans d'histoire ferroviaire.</p>
 </header>
 
-<section class="hero">
-
-<h2>Le patrimoine ferroviaire français à collectionner</h2>
-
-<p>
-
-Explorez les métiers SNCF,
-les infrastructures,
-les locomotives légendaires
-et 200 ans d'histoire ferroviaire.
-
-</p>
+<main>
 
 <div class="stats">
-
-<div class="stat">
-
-<h3>15%</h3>
-
-Progression
-
+<div class="stat"><h3>15%</h3><p>Progression</p></div>
+<div class="stat"><h3>27</h3><p>Cartes</p></div>
+<div class="stat"><h3>AURA</h3><p>Région active</p></div>
 </div>
 
-<div class="stat">
+<div class="progress"><div class="fill" style="width:15%"></div></div>
 
-<h3>27</h3>
-
-Cartes
-
+<div class="cta">
+<a class="btn btn-vert" href="carte-france.html">🗺️ Explorer la carte</a>
+<a class="btn btn-bleu" href="collection.html">🎴 Ma collection</a>
+<a class="btn btn-violet" href="boosters.html">🎁 Ouvrir un booster</a>
 </div>
 
-<div class="stat">
-
-<h3>AURA</h3>
-
-Région active
-
-</div>
-
-</div>
-
-</section>
-
-<h2 class="section-title">
-
-🔥 Cartes vedettes
-
-</h2>
+<h2 class="section-title">🔥 Cartes vedettes</h2>
 
 <div class="cards">
 
 <div class="card">
-
-<span class="badge epic">
-SITE
-</span>
-
+<span class="badge epic">SITE</span>
 <h3>C2MI Gerzat</h3>
-
-<p>
-
-Maintenance Infrastructure SNCF Réseau.
-
-</p>
-
+<p>Maintenance Infrastructure SNCF Réseau.</p>
 </div>
 
 <div class="card">
-
-<span class="badge epic">
-INFRA
-</span>
-
+<span class="badge epic">INFRA</span>
 <h3>U26</h3>
-
-<p>
-
-Engin emblématique Infrastructure.
-
-</p>
-
+<p>Engin emblématique Infrastructure.</p>
 </div>
 
 <div class="card">
-
-<span class="badge epic">
-INFRA
-</span>
-
+<span class="badge epic">INFRA</span>
 <h3>Optimas Caténaire</h3>
-
-<p>
-
-Maintenance caténaire et travaux.
-
-</p>
-
+<p>Maintenance caténaire et travaux.</p>
 </div>
 
 <div class="card">
-
-<span class="badge rare">
-MATÉRIEL
-</span>
-
+<span class="badge rare">MATÉRIEL</span>
 <h3>BB26000</h3>
-
-<p>
-
-Locomotive électrique Sybic.
-
-</p>
-
+<p>Locomotive électrique Sybic.</p>
 </div>
 
 <div class="card">
-
-<span class="badge legend">
-MYTHIQUE
-</span>
-
+<span class="badge legend">MYTHIQUE</span>
 <h3>IRIS 320</h3>
-
-<p>
-
-Train de mesure à grande vitesse.
-
-</p>
-
+<p>Train de mesure à grande vitesse.</p>
 </div>
 
 <div class="card">
-
-<span class="badge legend">
-HISTOIRE
-</span>
-
+<span class="badge legend">HISTOIRE</span>
 <h3>Création SNCF</h3>
+<p>1938</p>
+</div>
 
-<p>
+</div>
 
-1938
+</main>
 
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
+</body>
+</html>
