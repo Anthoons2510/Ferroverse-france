@@ -1,156 +1,139 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Succès Ferroverse</title>
-
+<title>Succès</title>
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
 }
-
-header{
-background:#16a34a;
-padding:20px;
-}
-
-main{
-max-width:1200px;
-margin:auto;
-padding:30px;
-}
-
-.card{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-margin-bottom:20px;
-}
-
-.badge{
-display:inline-block;
-padding:6px 12px;
-background:#22c55e;
-border-radius:10px;
-font-weight:bold;
-margin-bottom:10px;
-}
-
-.locked{
-background:#dc2626;
-}
-
-a{
-color:#93c5fd;
-font-weight:bold;
-text-decoration:none;
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#f59e0b,#b45309);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.succes{border-left:6px solid var(--orange);transition:transform .2s}
+.succes:hover{transform:translateY(-3px)}
+.succes.debloque{border-left-color:var(--vert)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-commun{background:#64748b}
+.b-rare{background:var(--bleu)}
+.b-epique{background:var(--violet)}
+.b-legend{background:var(--orange);color:#000}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
-
 </head>
-
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="collection.html">🎴 Collection</a>
+<a href="boosters.html">🎁 Boosters</a>
+<a href="succes.html" class="active">🏆 Succès</a>
+</nav>
+
 <header>
-
-<h1>🏆 Succès Ferroverse</h1>
-
-<a href="index.html">⬅ Retour à l'accueil</a>
-
+<h1>🏆 Succès</h1>
+<p>Débloque des succès en explorant les sites et en collectionnant les cartes.</p>
 </header>
 
 <main>
 
 <div class="card">
-
-<span class="badge">
-DÉBLOQUÉ
-</span>
-
-<h2>Premier Site</h2>
-
-<p>
-
-Découvrir le C2MI Gerzat.
-
-</p>
-
+<h2>🧭 À propos</h2>
+<p>Les succès récompensent ta progression dans FERROVERSE FRANCE. Certains sont liés à l'exploration de sites, d'autres à la collection de cartes.</p>
 </div>
 
-<div class="card">
+<div class="grid">
 
-<span class="badge">
-DÉBLOQUÉ
-</span>
-
-<h2>Premières Cartes</h2>
-
-<p>
-
-Obtenir 5 cartes Ferroverse.
-
-</p>
-
+<div class="card succes debloque">
+<span class="badge b-rare">RARE</span>
+<h3>✅ Explorateur AURA</h3>
+<p>Explorer les 6 sites de la région AURA.</p>
 </div>
 
-<div class="card">
-
-<span class="badge locked">
-VERROUILLÉ
-</span>
-
-<h2>Expert Infrastructure</h2>
-
-<p>
-
-Débloquer 50 cartes Infrastructure.
-
-</p>
-
+<div class="card succes">
+<span class="badge b-commun">COMMUN</span>
+<h3>🔒 Premier pas</h3>
+<p>Débloquer ta première carte.</p>
 </div>
 
-<div class="card">
-
-<span class="badge locked">
-VERROUILLÉ
-</span>
-
-<h2>Maître de l'Auvergne</h2>
-
-<p>
-
-Découvrir tous les sites ferroviaires Auvergne-Rhône-Alpes.
-
-</p>
-
+<div class="card succes">
+<span class="badge b-commun">COMMUN</span>
+<h3>🔒 Collectionneur débutant</h3>
+<p>Débloquer 5 cartes.</p>
 </div>
 
-<div class="card">
+<div class="card succes">
+<span class="badge b-rare">RARE</span>
+<h3>🔒 Collectionneur confirmé</h3>
+<p>Débloquer 10 cartes.</p>
+</div>
 
-<span class="badge locked">
-VERROUILLÉ
-</span>
+<div class="card succes">
+<span class="badge b-epique">ÉPIQUE</span>
+<h3>🔒 Collectionneur expert</h3>
+<p>Débloquer 20 cartes.</p>
+</div>
 
-<h2>Gardien du Patrimoine</h2>
+<div class="card succes">
+<span class="badge b-legend">LÉGENDAIRE</span>
+<h3>🔒 Maître du Ferroverse</h3>
+<p>Débloquer toutes les cartes.</p>
+</div>
 
-<p>
+<div class="card succes">
+<span class="badge b-rare">RARE</span>
+<h3>🔒 Explorateur national</h3>
+<p>Explorer au moins un site dans chaque région.</p>
+</div>
 
-Compléter 100 % du Ferrodex.
+<div class="card succes">
+<span class="badge b-epique">ÉPIQUE</span>
+<h3>🔒 Maître de l'infra</h3>
+<p>Débloquer toutes les cartes d'infra d'une région.</p>
+</div>
 
-</p>
+<div class="card succes">
+<span class="badge b-epique">ÉPIQUE</span>
+<h3>🔒 Maître du matériel</h3>
+<p>Débloquer toutes les cartes de matériel d'une région.</p>
+</div>
+
+<div class="card succes">
+<span class="badge b-epique">ÉPIQUE</span>
+<h3>🔒 Maître du fret</h3>
+<p>Débloquer toutes les cartes de fret d'une région.</p>
+</div>
 
 </div>
 
 </main>
 
-</body>
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
 
+</body>
 </html>
