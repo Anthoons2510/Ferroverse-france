@@ -3,62 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lyon Ferroviaire</title>
+<title>Collection Lyon</title>
 <style>
-body{background:#08111f;color:white;font-family:Arial,sans-serif;margin:0}
-header{background:#2563eb;padding:20px}
-main{max-width:1200px;margin:auto;padding:30px}
-.card{background:#1c2940;padding:20px;border-radius:15px;margin-bottom:20px}
-.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.verrouillee{border-left:6px solid #ef4444;opacity:0.8}
-a{color:#93c5fd;text-decoration:none;font-weight:bold}
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#8b5cf6,#6d28d9);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.obtenue{border-left:6px solid var(--vert)}
+.verrouillee{border-left:6px solid var(--rouge);opacity:0.8}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
 .badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
-.b-reseau{background:#1d4ed8}
-.b-voy{background:#7c3aed}
-.b-gc{background:#0f766e}
-.b-ok{background:#16a34a}
-.b-terrain{background:#f59e0b;color:#000}
+.b-voy{background:var(--violet)}
+.b-gc{background:var(--teal)}
+.b-reseau{background:var(--bleu)}
+.progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
+.fill{background:var(--vert);height:18px}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
 </head>
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="lyon.html" class="active">🚉 Lyon</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+</nav>
+
 <header>
-<h1>🚉 Lyon</h1>
-<a href="aura.html">⬅ Retour à la région AURA</a>
+<h1>🚉 Collection Lyon</h1>
+<p>Gares Part-Dieu et Perrache, Technicentre TGV, LGV Sud-Est, Lyon-Mouche.</p>
 </header>
 
 <main>
 
 <div class="card">
-<h2>Progression Lyon</h2>
+<h2>📊 Progression Lyon</h2>
 <p>0 carte découverte sur 5</p>
+<div class="progress"><div class="fill" style="width:0%"></div></div>
 </div>
 
 <div class="card">
-<h2>📍 Fiche du site</h2>
-<p>Lyon (Rhône, AURA) est un grand carrefour ferroviaire, au point de départ de la LGV Sud-Est. Les activités voyageurs, matériel et infra y sont toutes présentes.</p>
-
-<p><span class="badge b-gc">Gares &amp; Connexions</span><span class="badge b-ok">✅ Confirmé</span><br>
-<b>Gares lyonnaises :</b> Part-Dieu (47,3 millions de voyageurs en 2025) et Perrache (9,2 millions). La métropole compte 36 gares.</p>
-
-<p><span class="badge b-voy">SNCF Voyageurs</span><span class="badge b-ok">✅ Confirmé</span><br>
-<b>Technicentre TGV de Lyon :</b> maintenance des rames TGV INOUI et OUIGO. Il fait partie d'un ensemble de 3 sites (Lyon, Marseille, Nice) et 550 collaborateurs.</p>
-
-<p><span class="badge b-reseau">SNCF Réseau</span><span class="badge b-ok">✅ Confirmé</span><br>
-<b>LGV Sud-Est :</b> ouverte en 1981, 409 km, 33 % du trafic grande vitesse national. Sa signalisation est commandée depuis une tour de contrôle à Lyon depuis novembre 2024.</p>
-
-<p><span class="badge b-reseau">SNCF Réseau</span><span class="badge b-ok">✅ Confirmé</span><br>
-<b>Lyon-Mouche (Lyon 7e) :</b> ancien dépôt de locomotives (1865), exploité par SNCF Réseau et abritant aussi un technicentre voyageurs.</p>
-
-<p><span class="badge b-terrain">👷 À compléter</span><br>
-Infrapôle de Lyon, brigades de voie et rattachement du C2MI de Gerzat : à confirmer.</p>
-
-<p>À voir aussi : <a href="venissieux.html">Vénissieux</a> (technicentre, triage, transport combiné).</p>
+<h2>📍 Fiche du site : Lyon</h2>
+<span class="badge b-voy">Matériel</span>
+<span class="badge b-gc">Gares</span>
+<span class="badge b-reseau">Réseau</span>
+<p><b>Rôle :</b> Gares Part-Dieu et Perrache, Technicentre TGV, LGV Sud-Est, Lyon-Mouche.</p>
+<p><b>Adresse :</b> Gare de Lyon Part-Dieu, place Béraudier, 69003 Lyon.</p>
+<p><b>Rattachement :</b> Technicentre TGV (matériel), Infrapôle de Lyon (infra).</p>
+<p><b>Secteur couvert :</b> Lyon et alentours.</p>
 </div>
 
 <div class="collection">
-<div class="card verrouillee"><h3>🔒 FER-G-0601<br>Gare de Lyon Part-Dieu</h3></div>
-<div class="card verrouillee"><h3>🔒 FER-G-0602<br>Gare de Lyon Perrache</h3></div>
-<div class="card verrouillee"><h3>🔒 FER-M-0601<br>Technicentre TGV de Lyon</h3></div>
-<div class="card verrouillee"><h3>🔒 FER-L-0601<br>LGV Sud-Est</h3></div>
-<div class="card verrouillee"><h3>🔒 FER-I-0601<br>Lyon-Mouc
+<div class="card verrouillee"><h3>🔒 Gare de Lyon Part-Dieu</h3></div>
+<div class="card verrouillee"><h3>🔒 Gare de Lyon Perrache</h3></div>
+<div class="card verrouillee"><h3>🔒 Technicentre TGV</h3></div>
+<div class="card verrouillee"><h3>🔒 LGV Sud-Est</h3></div>
+<div class="card verrouillee"><h3>🔒 Lyon-Mouche</h3></div>
+</div>
+
+<div class="card">
+<h2>🏆 Récompense de collection</h2>
+<p>Compléter les 5 cartes pour débloquer : ⭐ Maître de Lyon</p>
+</div>
+
+</main>
+
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
+</body>
+</html>
