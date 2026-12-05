@@ -5,65 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Collection Ambérieu-en-Bugey</title>
 <style>
-body{background:#08111f;color:white;font-family:Arial,sans-serif;margin:0}
-header{background:#7c3aed;padding:20px}
-main{max-width:1200px;margin:auto;padding:30px}
-.card{background:#1c2940;padding:20px;border-radius:15px;margin-bottom:20px}
-.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.verrouillee{border-left:6px solid #ef4444;opacity:0.8}
-a{color:#93c5fd;text-decoration:none;font-weight:bold}
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#0f766e,#115e59);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.obtenue{border-left:6px solid var(--vert)}
+.verrouillee{border-left:6px solid var(--rouge);opacity:0.8}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
 .badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
-.b-reseau{background:#1d4ed8}
-.b-fret{background:#b45309}
-.b-gc{background:#0f766e}
-.b-ok{background:#16a34a}
-.b-hist{background:#6b7280}
-.b-terrain{background:#f59e0b;color:#000}
+.b-gc{background:var(--teal)}
+.b-reseau{background:var(--bleu)}
+.b-fret{background:var(--orange);color:#000}
+.progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
+.fill{background:var(--vert);height:18px}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
 </head>
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="amberieu.html" class="active">🚉 Ambérieu-en-Bugey</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+</nav>
+
 <header>
 <h1>🚉 Collection Ambérieu-en-Bugey</h1>
-<a href="carte-france.html">⬅ Retour à la carte</a>
+<p>Nœud ferroviaire, ancien chantier matériel fret.</p>
 </header>
 
 <main>
 
 <div class="card">
-<h2>Progression Ambérieu</h2>
+<h2>📊 Progression Ambérieu-en-Bugey</h2>
 <p>0 carte découverte sur 4</p>
+<div class="progress"><div class="fill" style="width:0%"></div></div>
 </div>
 
 <div class="card">
-<h2>📍 Fiche du site</h2>
-<p>Ambérieu-en-Bugey (Ain, AURA) est un nœud ferroviaire où se croisent des liaisons vers Lyon, Genève, Bourg-en-Bresse, Annecy et Aix-les-Bains.</p>
-
-<p><span class="badge b-gc">Gares &amp; Connexions / TER</span><span class="badge b-ok">✅ Confirmé</span><br>
-<b>Gare d'Ambérieu-en-Bugey :</b> 10 place de la Gare, desservie par les TER AURA.</p>
-
-<p><span class="badge b-reseau">SNCF Réseau</span><span class="badge b-ok">✅ Confirmé</span><br>
-<b>Alimentation électrique de la gare :</b> chantier de 7,2 M€ (jusqu'en 2022) pour remplacer les câbles vétustes, après la panne du 9 mars 2018.</p>
-
-<p><span class="badge b-fret">Fret</span><span class="badge b-hist">📜 Histoire</span><span class="badge b-ok">✅ Confirmé</span><br>
-<b>Chantier matériel fret :</b> maintenance de wagons pendant des décennies, fermé en octobre 2020.</p>
-
-<p><span class="badge b-terrain">👷 À compléter</span><br>
-Traction, matériel voyageurs actuel, infra et brigades de voie : à confirmer.</p>
+<h2>📍 Fiche du site : Ambérieu-en-Bugey</h2>
+<span class="badge b-gc">Gares</span>
+<span class="badge b-reseau">Réseau</span>
+<span class="badge b-fret">Fret (histoire)</span>
+<p><b>Rôle :</b> Nœud ferroviaire, ancien chantier matériel fret.</p>
+<p><b>Adresse :</b> Gare d'Ambérieu-en-Bugey, place de la Gare, 01500 Ambérieu-en-Bugey.</p>
+<p><b>Rattachement :</b> Gare (gares), nœud ferroviaire (réseau), ancien chantier matériel fret (histoire).</p>
+<p><b>Secteur couvert :</b> Ain et alentours.</p>
 </div>
 
 <div class="collection">
-<div class="card verrouillee"><h3>🔒 FER-G-0401<br>Gare d'Ambérieu-en-Bugey</h3></div>
-<div class="card verrouillee"><h3>🔒 FER-I-0401<br>Alimentation électrique de la gare</h3></div>
-<div class="card verrouillee"><h3>🔒 FER-H-0401<br>Chantier matériel fret (1920-2020)</h3></div>
-<div class="card verrouillee"><h3>🔒 FER-T-0401<br>Dépôt d'Ambérieu (à renseigner)</h3></div>
+<div class="card verrouillee"><h3>🔒 Gare d'Ambérieu-en-Bugey</h3></div>
+<div class="card verrouillee"><h3>🔒 Nœud ferroviaire</h3></div>
+<div class="card verrouillee"><h3>🔒 Ancien chantier matériel fret</h3></div>
+<div class="card verrouillee"><h3>🔒 Ligne Ambérieu – Culoz</h3></div>
 </div>
 
 <div class="card">
 <h2>🏆 Récompense de collection</h2>
-<p>Compléter les 4 cartes pour débloquer : ⭐ Explorateur d'Ambérieu</p>
+<p>Compléter les 4 cartes pour débloquer : ⭐ Maître d'Ambérieu-en-Bugey</p>
 </div>
 
 </main>
+
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
 </body>
 </html>
