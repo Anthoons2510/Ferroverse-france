@@ -1,1 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engins AURA - Ferroverse</title>
+<style>
+body{background:#08111f;color:white;font-family:Arial,sans-serif;margin:0}
+header{background:#16a34a;padding:20px}
+main{max-width:1300px;margin:auto;padding:30px}
+a{color:#93c5fd;text-decoration:none;font-weight:bold}
+.card{background:#1c2940;padding:20px;border-radius:15px;margin-bottom:20px}
+.progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
+.fill{background:#22c55e;height:18px;width:0}
+.filtres button{background:#334155;color:white;border:0;padding:8px 14px;border-radius:10px;margin:3px;cursor:pointer;font-weight:bold}
+.filtres button.actif{background:#2563eb}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.engin{background:#1c2940;border-radius:15px;overflow:hidden;border-top:6px solid #ef4444;cursor:pointer}
+.engin.obtenue{border-top-color:#22c55e}
+.photo{height:150px;background:linear-gradient(135deg,#334155,#0f172a);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0}
+.engin:not(.obtenue) .photo img{filter:grayscale(1) brightness(.3)}
+.corps{padding:15px}
+.corps h3{margin:0 0 5px 0;font-size:17px}
+.id{font-size:12px;color:#94a3b8}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-voy{background:#7c3aed}
+.b-reseau{background:#1d4ed8}
+.b-fret{background:#b45309}
+.b-ok{background:#16a34a}
+.b-terrain{background:#f59e0b;color:#000}
+.credit{font-size:11px;color:#94a3b8;margin-top:6px}
+.num{font-size:13px;color:#cbd5e1;margin-top:6px}
+</style>
+</head>
+<body>
 
+<header>
+<h1>🚂 Engins ferroviaires AURA</h1>
+<a href="aura.html">⬅ Retour à la région AURA</a>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Progression</h2>
+<p id="compteur">0 carte découverte</p>
+<div class="progress"><div class="fill" id="barre"></div></div>
+<p><small>Clique sur une carte pour la débloquer (sauvegardé dans ton navigateur).</small></p>
+</div>
+
+<div class="filtres" id="filtres"></div>
+<br>
+<div class="grille" id="grille"></div>
+
+</main>
+
+<script>
+const CARTES = [
+{id:"FER-M-1001",nom:"Régiolis bimode B 84500",entite:"Voyageurs",icone:"🚆",
+ numeros:"B 84621/622 … B 84643/644 (12 rames, 2016-2017)",
+ image:"images/b84500.jpg",credit:"À compléter : auteur / licence",verifie:true},
+{id:"FER-M-1002",nom:"AGC bimode B 81500",entite:"Voyageurs",icone:"🚆",
+ numeros:"B 81505/506 … B 81737/738",
+ image:"images/b81500.jpg",credit:"À compléter : auteur / licence",verifie:true},
+{id:"FER-M-1003",nom:"AGC bimode B 82500",entite:"Voyageurs",icone:"🚆",
+ numeros:"B 82543/544 … B 82727/728",
+ image:"images/b82500.jpg",credit:"À compléter : auteur / licence",verifie:true},
+{id:"FER-M-1004",nom:"ATER X 73500",entite:"Voyageurs",icone:"🚆",
+ numeros:"X 73505 … X 73802",
+ image:"images/x73500.jpg",credit:"À compléter : auteur / licence",verifie:true},
+{id:"FER-M-1005",nom:"AGC thermique X 76500",entite:"Voyageurs",icone:"🚆",
+ numeros:"X 76507/508 … X 76831/832",
+ image:"images/x76500.jpg",credit:"À compléter : auteur / licence",verifie:true},
+{id:"FER-M-1006",nom:"TER 2N NG Z 24500",entite:"Voyageurs",icone:"🚆",
+ numeros:"Z 24501/502 … Z 24771/772",
+ image:"images/z24500.jpg",credit:"À compléter : auteur / licence",verifie:true},
+{id:"FER-M-1007",nom:"Régio 2N Z 55500",entite:"Voyageurs",icone:"🚆",
+ numeros:"Z 55511/512 … Z 55937/938",
+ image:"images/z55500.jpg",credit:"À compléter : auteur / licence",verifie:true},
+{id:"FER-M-1008",nom:"Tram-train U 52500",entite:"Voyageurs",icone:"🚊",
+ numeros:"U 52501/02 … U 52547/48 (TT 201 à 224)",
+ image:"images/u52500.jpg",credit:"À compléter : auteur / licence",verifie:true},
+{id:"FER-M-1009",nom:"Locomotive BB 22200",entite:"Voyageurs",icone:"🚂",
+ numeros:"BB 22209-R … BB 22400-R",
+ image:"images/bb22200.jpg",credit:"À compléter : auteur / licence",verifie:true},
+{id:"FER-M-1010",nom:"Z 850 Mont-Blanc Express",entite:"Voyageurs",icone:"🚃",
+ numeros:"Z 851 … Z 856 (voie métrique)",
+ image:"images/z850.jpg",credit:"À compléter : auteur / licence",verifie:true},
+
+{id:"FER-I-1001",nom:"U26",entite:"Réseau",icone:"🛠️",
+ numeros:"Numéros à renseigner",
+ image:"images/u26.jpg",credit:"Photo perso",verifie:false},
+{id:"FER-I-1002",nom:"Optimas Caténaire",entite:"Réseau",icone:"🛠️",
+ numeros:"Numéros à renseigner",
+ image:"images/optimas.jpg",credit:"Photo perso",verifie:false},
+{id:"FER-I-1003",nom:"Grue de draisine",entite:"Réseau",icone:"🏗️",
+ numeros:"Numéros à renseigner",
+ image:"images/grue-draisine.jpg",credit:"Photo perso",verifie:false},
+
+{id:"FER-F-1001",nom:"Fret AURA (à renseigner)",entite:"Fret",icone:"🚛",
+ numeros:"Aucune source fiable pour l'instant",
+ image:"images/fret.jpg",credit:"",verifie:false}
+];
+
+const BADGE={Voyageurs:"b-voy",Réseau:"b-reseau",Fret:"b-fret"};
+const CLE="ferroverse_engins_aura";
+let obtenues=JSON.parse(localStorage.getItem(CLE)||"[]");
+let filtre="Tous";
+
+function sauver(){localStorage.setItem(CLE,JSON.stringify(obtenues))}
+
+function afficher(){
+ const g=document.getElementById("grille");
+ g.innerHTML="";
+ CARTES.filter(c=>filtre==="Tous"||c.entite===filtre).forEach(c=>{
+  const ok=obtenues.includes(c.id);
+  const d=document.createElement("div");
+  d.className="engin"+(ok?" obtenue":"");
+  d.innerHTML=
+   '<div class="photo">'+c.icone+'<img src="'+c.image+'" alt="" onerror="this.remove()"></div>'+
+   '<div class="corps">'+
+   '<div class="id">'+c.id+'</div>'+
+   '<h3>'+(ok?"✅ "+c.nom:"🔒 "+c.nom)+'</h3>'+
+   '<span class="badge '+BADGE[c.entite]+'">'+c.entite+'</span>'+
+   (c.verifie?'<span class="badge b-ok">✅ Sourcé</span>':'<span class="badge b-terrain">👷 À compléter</span>')+
+   (ok?'<div class="num">'+c.numeros+'</div>':'<div class="num">Numéros masqués</div>')+
+   (ok&&c.credit?'<div class="credit">Photo : '+c.credit+'</div>':'')+
+   '</div>';
+  d.onclick=()=>{
+   obtenues=ok?obtenues.filter(x=>x!==c.id):[...obtenues,c.id];
+   sauver();afficher();
+  };
+  g.appendChild(d);
+ });
+ const n=obtenues.length;
+ document.getElementById("compteur").textContent=n+" carte"+(n>1?"s":"")+" découverte"+(n>1?"s":"")+" sur "+CARTES.length;
+ document.getElementById("barre").style.width=(n/CARTES.length*100)+"%";
+}
+
+function boutons(){
+ const f=document.getElementById("filtres");
+ ["Tous","Voyageurs","Réseau","Fret"].forEach(nom=>{
+  const b=document.createElement("button");
+  b.textContent=nom;
+  b.className=nom===filtre?"actif":"";
+  b.onclick=()=>{filtre=nom;f.innerHTML="";boutons();afficher()};
+  f.appendChild(b);
+ });
+}
+
+boutons();afficher();
+</script>
+
+</body>
+</html>
