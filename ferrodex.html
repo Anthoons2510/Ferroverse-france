@@ -35,6 +35,8 @@ a{color:var(--lien);text-decoration:none;font-weight:bold}
 .b-infra{background:var(--bleu)}
 .b-fret{background:var(--orange);color:#000}
 .b-hist{background:var(--teal)}
+.btn{padding:10px 18px;border-radius:10px;font-weight:bold;text-decoration:none;color:white;background:var(--teal);display:inline-block;margin-top:10px}
+.btn:hover{background:#115e59}
 footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 @media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
@@ -45,7 +47,9 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <a href="index.html">🏠 Accueil</a>
 <a href="carte-france.html">🗺️ France</a>
 <a href="aura.html">🟢 AURA</a>
-<a href="engins-aura.html">🚂 Engins</a>
+<a href="engins-aura.html">🚂 Engins AURA</a>
+<a href="engins-historiques.html">🕰️ Historiques</a>
+<a href="recherche.html">🔍 Recherche</a>
 <a href="ferrodex.html" class="active">📚 Ferrodex</a>
 </nav>
 
@@ -59,6 +63,8 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <div class="card">
 <h2>🧭 À propos</h2>
 <p>Le Ferrodex regroupe les fiches des engins, des sites et des événements ferroviaires que tu peux collectionner dans FERROVERSE FRANCE.</p>
+<a href="recherche.html" class="btn">🔍 Rechercher dans le Ferrodex</a>
+<a href="engins-historiques.html" class="btn" style="margin-left:10px">🕰️ Voir les engins historiques</a>
 </div>
 
 <div class="grid">
@@ -100,7 +106,7 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 </div>
 
 <div class="card fiche">
-<span class="badge b-voy">MATÉRIEL</span>
+<span class="badge b-infra">INFRA</span>
 <h3>IRIS 320</h3>
 <p>Train de mesure à grande vitesse.</p>
 </div>
