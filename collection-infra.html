@@ -1,144 +1,93 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Collection Infrastructure</title>
-
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
 }
-
-header{
-background:#ea580c;
-padding:20px;
-}
-
-main{
-padding:30px;
-max-width:1200px;
-margin:auto;
-}
-
-.card{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-margin-bottom:20px;
-}
-
-.collection{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-}
-
-.ok{
-border-left:6px solid #22c55e;
-}
-
-.lock{
-border-left:6px solid #ef4444;
-}
-
-a{
-color:#93c5fd;
-font-weight:bold;
-text-decoration:none;
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#ea580c,#c2410c);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.obtenue{border-left:6px solid var(--vert)}
+.verrouillee{border-left:6px solid var(--rouge);opacity:0.8}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-infra{background:var(--bleu)}
+.progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
+.fill{background:var(--vert);height:18px}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
-
 </head>
-
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="infrastructure.html" class="active">⚙️ Infrastructure</a>
+</nav>
+
 <header>
-
 <h1>⚙️ Collection Infrastructure SNCF Réseau</h1>
-
-<a href="index.html">⬅ Retour à l'accueil</a>
-
+<p>Matériels et engins d'infrastructure ferroviaire.</p>
 </header>
 
 <main>
 
 <div class="card">
-
-<h2>Progression</h2>
-
+<h2>📊 Progression</h2>
 <p>4 cartes découvertes sur 10</p>
-
+<div class="progress"><div class="fill" style="width:40%"></div></div>
 </div>
 
 <div class="collection">
 
-<div class="card ok">
-✅ U26
-</div>
+<div class="card obtenue"><h3>✅ U26</h3></div>
+<div class="card obtenue"><h3>✅ Optimas Caténaire</h3></div>
+<div class="card obtenue"><h3>✅ IRIS 320</h3></div>
+<div class="card obtenue"><h3>✅ Opérateur Vérificateur Levage</h3></div>
 
-<div class="card ok">
-✅ Optimas Caténaire
-</div>
-
-<div class="card ok">
-✅ IRIS 320
-</div>
-
-<div class="card ok">
-✅ Opérateur Vérificateur Levage
-</div>
-
-<div class="card lock">
-🔒 DU65
-</div>
-
-<div class="card lock">
-🔒 DU84
-</div>
-
-<div class="card lock">
-🔒 DU94
-</div>
-
-<div class="card lock">
-🔒 Grue de Draisine
-</div>
-
-<div class="card lock">
-🔒 Matériel GEISMAR
-</div>
-
-<div class="card lock">
-🔒 Mauzin
-</div>
+<div class="card verrouillee"><h3>🔒 DU65</h3></div>
+<div class="card verrouillee"><h3>🔒 DU84</h3></div>
+<div class="card verrouillee"><h3>🔒 DU94</h3></div>
+<div class="card verrouillee"><h3>🔒 Grue de Draisine</h3></div>
+<div class="card verrouillee"><h3>🔒 Matériel GEISMAR</h3></div>
+<div class="card verrouillee"><h3>🔒 Mauzin</h3></div>
 
 </div>
 
 <div class="card">
-
 <h2>🏆 Récompense</h2>
-
-<p>
-
-Compléter la collection pour débloquer :
-
-⭐ Expert Infrastructure SNCF Réseau
-
-</p>
-
+<p>Compléter la collection pour débloquer : ⭐ Expert Infrastructure SNCF Réseau</p>
 </div>
 
 </main>
 
-</body>
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
 
+</body>
 </html>
