@@ -30,10 +30,12 @@ a{color:var(--lien);text-decoration:none;font-weight:bold}
 .badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
 .b-contact{background:var(--teal)}
 form{display:flex;flex-direction:column;gap:15px}
+label{font-weight:bold;font-size:0.9rem}
 input,textarea{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;color:white;font-family:inherit}
 input:focus,textarea:focus{outline:none;border-color:var(--teal)}
 button{background:var(--teal);color:white;border:none;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
 button:hover{background:#115e59}
+.confirmation{display:none;margin-top:15px;padding:15px;background:rgba(34,197,94,.15);border:1px solid var(--vert);border-radius:10px;color:var(--vert)}
 footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 @media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
@@ -64,17 +66,21 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <div class="card">
 <h2>📝 Formulaire de contact</h2>
 <span class="badge b-contact">CONTACT</span>
-<form>
-<input type="text" placeholder="Ton nom" required>
-<input type="email" placeholder="Ton email" required>
-<textarea placeholder="Ton message" rows="5" required></textarea>
+<form id="form-contact" action="https://formspree.io/f/VOTRE_ID_FORMSPREE" method="POST">
+<label for="nom">Ton nom</label>
+<input type="text" id="nom" name="nom" placeholder="Ton nom" required>
+<label for="email">Ton email</label>
+<input type="email" id="email" name="email" placeholder="Ton email" required>
+<label for="message">Ton message</label>
+<textarea id="message" name="message" placeholder="Ton message" rows="5" required></textarea>
 <button type="submit">Envoyer</button>
+<div id="confirmation" class="confirmation">✅ Message envoyé ! Merci pour ta contribution.</div>
 </form>
 </div>
 
 <div class="card">
 <h2>📌 À savoir</h2>
-<p>Le formulaire est statique pour l'instant, il ne fait rien. Plus tard, on pourra le brancher sur un service d'envoi d'email (Formspree, EmailJS, etc.).</p>
+<p>Ce formulaire est branché sur Formspree. Pour l'activer, crée un compte sur formspree.io, crée un formulaire, et remplace <code>VOTRE_ID_FORMSPREE</code> par l'ID fourni par Formspree.</p>
 </div>
 
 </main>
