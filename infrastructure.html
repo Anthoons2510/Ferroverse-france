@@ -3,101 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Infrastructure SNCF Réseau</title>
-
+<title>Infrastructure</title>
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
 }
-
-header{
-background:#ea580c;
-padding:20px;
-}
-
-main{
-padding:30px;
-max-width:1200px;
-margin:auto;
-}
-
-.card{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-margin-bottom:20px;
-}
-
-a{
-color:#93c5fd;
-font-weight:bold;
-text-decoration:none;
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#1d4ed8,#0b2a6b);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.infra{border-left:6px solid var(--bleu);transition:transform .2s}
+.infra:hover{transform:translateY(-3px)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-infra{background:var(--bleu)}
+.b-gc{background:var(--teal)}
+.b-fret{background:var(--orange);color:#000}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
-
 </head>
-
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="infrastructure.html" class="active">⚙️ Infrastructure</a>
+</nav>
+
 <header>
-
-<h1>⚙️ Infrastructure SNCF Réseau</h1>
-
-<a href="index.html">⬅ Retour à l'accueil</a>
-
+<h1>⚙️ Infrastructure</h1>
+<p>Les sites, les lignes et les équipements qui font tourner le réseau ferroviaire français.</p>
 </header>
 
 <main>
 
 <div class="card">
-
-<h2>Collection Infrastructure</h2>
-
-<ul>
-
-<li>U26</li>
-<li>Optimas Caténaire</li>
-<li>DU65</li>
-<li>DU84</li>
-<li>DU94</li>
-<li>Grues de draisines</li>
-<li>Nacelles</li>
-<li>Outillage GEISMAR</li>
-<li>IRIS 320</li>
-<li>Mauzin</li>
-
-</ul>
-
+<h2>🧭 À propos</h2>
+<p>Cette page regroupe les sites, les lignes et les équipements liés à l'infrastructure ferroviaire française : gares, technicentres, triages, LGV, etc.</p>
 </div>
 
-<div class="card">
+<div class="grid">
 
-<h2>Métiers associés</h2>
+<div class="card infra">
+<span class="badge b-infra">INFRA</span>
+<h3>C2MI Gerzat</h3>
+<p>Centre de maintenance du matériel de l'infra, à Gerzat (Puy-de-Dôme).</p>
+</div>
 
-<ul>
+<div class="card infra">
+<span class="badge b-infra">INFRA</span>
+<h3>Infrapôle Auvergne-Nivernais</h3>
+<p>Infrapôle basé à Clermont-Ferrand, couvrant l'Auvergne et le Nivernais.</p>
+</div>
 
-<li>Opérateur Vérificateur Levage</li>
+<div class="card infra">
+<span class="badge b-infra">INFRA</span>
+<h3>Infrapôle de Lyon</h3>
+<p>Infrapôle basé à Lyon, couvrant la région lyonnaise et alentours.</p>
+</div>
 
-<li>Technicien maintenance</li>
+<div class="card infra">
+<span class="badge b-infra">INFRA</span>
+<h3>LGV Sud-Est</h3>
+<p>Ligne à grande vitesse reliant Paris à Lyon, mise en service en 1981.</p>
+</div>
 
-<li>Mécanicien Infrastructure</li>
+<div class="card infra">
+<span class="badge b-gc">GARES</span>
+<h3>Gare de Lyon Part-Dieu</h3>
+<p>Principale gare de Lyon, hub majeur du réseau français.</p>
+</div>
 
-<li>Contrôleur technique</li>
+<div class="card infra">
+<span class="badge b-gc">GARES</span>
+<h3>Gare de Lyon Perrache</h3>
+<p>Deuxième gare majeure de Lyon, au cœur de la ville.</p>
+</div>
 
-<li>Technicien caténaire</li>
+<div class="card infra">
+<span class="badge b-gc">GARES</span>
+<h3>Gare de Clermont-Ferrand</h3>
+<p>Gare principale de Clermont-Ferrand, hub du Massif central.</p>
+</div>
 
-</ul>
+<div class="card infra">
+<span class="badge b-gc">GARES</span>
+<h3>Gare de Chambéry – Challes-les-Eaux</h3>
+<p>Gare principale de Chambéry, en Savoie.</p>
+</div>
+
+<div class="card infra">
+<span class="badge b-gc">GARES</span>
+<h3>Gare d'Ambérieu-en-Bugey</h3>
+<p>Gare d'Ambérieu-en-Bugey, nœud ferroviaire de l'Ain.</p>
+</div>
+
+<div class="card infra">
+<span class="badge b-fret">FRET</span>
+<h3>Triage de Vénissieux</h3>
+<p>Triagé ferroviaire majeur, près de Lyon.</p>
+</div>
+
+<div class="card infra">
+<span class="badge b-fret">FRET</span>
+<h3>Transport combiné</h3>
+<p>Transport de conteneurs et semi-remorques sur rail.</p>
+</div>
+
+<div class="card infra">
+<span class="badge b-infra">INFRA</span>
+<h3>Ligne Ambérieu – Culoz</h3>
+<p>Ligne ferroviaire reliant Ambérieu-en-Bugey à Culoz, dans l'Ain.</p>
+</div>
 
 </div>
 
 </main>
 
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
 </body>
-
 </html>
-
