@@ -15,6 +15,7 @@
 --violet:#8b5cf6;
 --orange:#f59e0b;
 --rouge:#ef4444;
+--teal:#0f766e;
 }
 *{box-sizing:border-box}
 body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
@@ -34,7 +35,7 @@ a{color:var(--lien);text-decoration:none;font-weight:bold}
 .b-ok{background:var(--vert);color:#06210f}
 .b-terrain{background:var(--orange);color:#000}
 .progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
-.fill{background:var(--vert);height:18px}
+.fill{background:var(--vert);height:18px;transition:width .3s}
 footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 @media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
@@ -46,7 +47,9 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <a href="carte-france.html">🗺️ France</a>
 <a href="aura.html">🟢 AURA</a>
 <a href="gerzat.html" class="active">🏭 Gerzat</a>
-<a href="engins-aura.html">🚂 Engins</a>
+<a href="engins-aura.html">🚂 Engins AURA</a>
+<a href="engins-historiques.html">🕰️ Historiques</a>
+<a href="recherche.html">🔍 Recherche</a>
 <a href="ferrodex.html">📚 Ferrodex</a>
 </nav>
 
@@ -59,4 +62,75 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 
 <div class="card">
 <h2>📊 Progression Gerzat</h2>
-<p>3 cartes découvertes
+<p><span id="compteur">3</span> cartes découvertes sur <span id="total">8</span></p>
+<div class="progress"><div class="fill" id="barre" style="width:37.5%"></div></div>
+</div>
+
+<div class="collection">
+
+<div class="card obtenue">
+<span class="badge b-reseau">RÉSEAU</span>
+<span class="badge b-ok">OBTENUE</span>
+<h3>Opérateur Vérificateur Levage</h3>
+<p>Métier de l'infrastructure, spécialisé dans le contrôle et la vérification des engins de levage.</p>
+</div>
+
+<div class="card obtenue">
+<span class="badge b-reseau">RÉSEAU</span>
+<span class="badge b-ok">OBTENUE</span>
+<h3>U26</h3>
+<p>Engin emblématique de l'infrastructure, utilisé pour la maintenance des voies.</p>
+</div>
+
+<div class="card obtenue">
+<span class="badge b-reseau">RÉSEAU</span>
+<span class="badge b-ok">OBTENUE</span>
+<h3>Optimas Caténaire</h3>
+<p>Engin de maintenance de la caténaire et travaux associés.</p>
+</div>
+
+<div class="card verrouillee">
+<span class="badge b-reseau">RÉSEAU</span>
+<span class="badge b-terrain">À CONFIRMER</span>
+<h3>Grue de Draisine</h3>
+<p>Engin de levage et manutention sur voie.</p>
+</div>
+
+<div class="card verrouillee">
+<span class="badge b-reseau">RÉSEAU</span>
+<span class="badge b-terrain">À CONFIRMER</span>
+<h3>Nacelle Ferroviaire</h3>
+<p>Engin de travaux en hauteur sur caténaire.</p>
+</div>
+
+<div class="card verrouillee">
+<span class="badge b-reseau">RÉSEAU</span>
+<span class="badge b-terrain">À CONFIRMER</span>
+<h3>Règle GEISMAR</h3>
+<p>Outil de mesure et de contrôle de la voie.</p>
+</div>
+
+<div class="card verrouillee">
+<span class="badge b-reseau">RÉSEAU</span>
+<span class="badge b-terrain">À CONFIRMER</span>
+<h3>Avertisseur Sonore GP</h3>
+<p>Équipement de sécurité sonore pour les travaux sur voie.</p>
+</div>
+
+<div class="card verrouillee">
+<span class="badge b-reseau">RÉSEAU</span>
+<span class="badge b-terrain">À CONFIRMER</span>
+<h3>Atelier C2MI</h3>
+<p>Site de maintenance du matériel de l'infrastructure à Gerzat.</p>
+</div>
+
+</div>
+
+</main>
+
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
+</body>
+</html>
