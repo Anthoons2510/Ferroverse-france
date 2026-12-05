@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
 <meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>FERROVERSE FRANCE</title>
 
@@ -10,25 +14,30 @@
 body{
 margin:0;
 font-family:Arial,sans-serif;
-background:#0b1120;
+background:#08111f;
 color:white;
 }
 
 header{
-background:#1e3a8a;
+background:#1f3b8f;
 padding:20px;
 }
 
+h1{
+margin:0;
+}
+
 nav{
+margin-top:15px;
 display:flex;
-gap:15px;
-margin-top:10px;
+gap:20px;
+flex-wrap:wrap;
 }
 
 nav a{
 color:white;
-text-decoration:none;
 font-weight:bold;
+text-decoration:none;
 }
 
 .hero{
@@ -39,36 +48,46 @@ text-align:center;
 .stats{
 display:flex;
 justify-content:center;
-gap:20px;
 flex-wrap:wrap;
+gap:20px;
+margin-top:30px;
 }
 
 .stat{
-background:#1e293b;
-padding:15px;
-border-radius:12px;
-width:180px;
+background:#1c2940;
+padding:20px;
+border-radius:15px;
+min-width:180px;
 }
 
 .section-title{
 text-align:center;
-margin-top:40px;
+margin-top:60px;
+margin-bottom:20px;
 }
 
 .cards{
 display:flex;
-flex-wrap:wrap;
 justify-content:center;
+flex-wrap:wrap;
 gap:20px;
 padding:20px;
 }
 
 .card{
-background:#1e293b;
-border-radius:15px;
+background:#1c2940;
 padding:20px;
-width:250px;
+border-radius:15px;
+width:260px;
 box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.badge{
+display:inline-block;
+padding:5px 10px;
+border-radius:10px;
+font-weight:bold;
+margin-bottom:10px;
 }
 
 .rare{
@@ -81,24 +100,18 @@ background:#8b5cf6;
 
 .legend{
 background:#f59e0b;
-}
-
-.badge{
-padding:5px 10px;
-border-radius:10px;
-display:inline-block;
-margin-bottom:10px;
-font-weight:bold;
+color:black;
 }
 
 footer{
-margin-top:50px;
-text-align:center;
+margin-top:60px;
 padding:20px;
+text-align:center;
 color:#94a3b8;
 }
 
 </style>
+
 </head>
 
 <body>
@@ -108,11 +121,17 @@ color:#94a3b8;
 <h1>🚂 FERROVERSE FRANCE</h1>
 
 <nav>
+
 <a href="#">Accueil</a>
+
 <a href="#">Ferrodex</a>
+
 <a href="#">Régions</a>
+
 <a href="#">Collection</a>
+
 <a href="#">Histoire</a>
+
 </nav>
 
 </header>
@@ -122,21 +141,22 @@ color:#94a3b8;
 <h2>Le patrimoine ferroviaire français à collectionner</h2>
 
 <p>
-Explorez les métiers SNCF, les gares,
-les technicentres, les locomotives et
-200 ans d'histoire ferroviaire.
+
+Explorez les métiers SNCF, les technicentres,
+les locomotives, les LGV et 200 ans d'histoire ferroviaire.
+
 </p>
 
 <div class="stats">
 
 <div class="stat">
-<h3>0%</h3>
-Progression
+<h3>0,12%</h3>
+Découverte
 </div>
 
 <div class="stat">
-<h3>6</h3>
-Cartes
+<h3>6 / 5000</h3>
+Ferrodex
 </div>
 
 <div class="stat">
@@ -155,98 +175,147 @@ Région de départ
 <div class="cards">
 
 <div class="card">
-
-<span class="badge epic">
-SITE
-</span>
-
+<span class="badge epic">SITE</span>
 <h3>C2MI Gerzat</h3>
-
-<p>
-Technicentre industriel spécialisé dans
-les organes ferroviaires.
-</p>
-
+<p>Technicentre industriel spécialisé dans les organes ferroviaires.</p>
 </div>
 
 <div class="card">
-
-<span class="badge rare">
-MATÉRIEL
-</span>
-
+<span class="badge rare">MATÉRIEL</span>
 <h3>BB 26000 Sybic</h3>
-
-<p>
-Locomotive électrique emblématique.
-</p>
-
+<p>Locomotive électrique emblématique du réseau français.</p>
 </div>
 
 <div class="card">
-
-<span class="badge legend">
-TGV
-</span>
-
+<span class="badge legend">TGV</span>
 <h3>TGV Duplex</h3>
-
-<p>
-Symbole de la grande vitesse française.
-</p>
-
+<p>Symbole de la grande vitesse française.</p>
 </div>
 
 <div class="card">
-
-<span class="badge rare">
-MÉTIER
-</span>
-
+<span class="badge rare">MÉTIER</span>
 <h3>Technicien Bogies</h3>
+<p>Expert de la maintenance des bogies.</p>
+</div>
 
-<p>
-Expert de la maintenance des bogies.
-</p>
+<div class="card">
+<span class="badge epic">INFRA</span>
+<h3>IRIS 320</h3>
+<p>Train de mesure à grande vitesse.</p>
+</div>
+
+<div class="card">
+<span class="badge legend">HISTOIRE</span>
+<h3>Création SNCF</h3>
+<p>1938</p>
+</div>
 
 </div>
+
+<h2 class="section-title">
+📚 Ferrodex National
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<span class="badge rare">FER-M-0001</span>
+<h3>Conducteur TER</h3>
+<p>Métier SNCF Voyageurs.</p>
+</div>
+
+<div class="card">
+<span class="badge rare">FER-M-0002</span>
+<h3>Aiguilleur</h3>
+<p>Gestionnaire des circulations ferroviaires.</p>
+</div>
+
+<div class="card">
+<span class="badge epic">FER-M-0003</span>
+<h3>Technicien Caténaire</h3>
+<p>Maintenance des lignes électriques.</p>
+</div>
+
+<div class="card">
+<span class="badge epic">FER-S-0001</span>
+<h3>C2MI Gerzat</h3>
+<p>Site industriel majeur de la région Auvergne.</p>
+</div>
+
+</div>
+
+<h2 class="section-title">
+🗺️ Région de départ
+</h2>
+
+<div class="cards">
 
 <div class="card">
 
 <span class="badge epic">
-INFRA
+AURA
 </span>
 
-<h3>IRIS 320</h3>
+<h3>Auvergne-Rhône-Alpes</h3>
 
 <p>
-Train de mesure à grande vitesse.
+
+Région ferroviaire de départ de Ferroverse.
+
 </p>
+
+<ul>
+
+<li>Gerzat</li>
+<li>Clermont-Ferrand</li>
+<li>Lyon</li>
+<li>Vénissieux</li>
+<li>Chambéry</li>
+
+</ul>
 
 </div>
 
+</div>
+
+<h2 class="section-title">
+🎯 Progression Ferroverse
+</h2>
+
+<div class="cards">
+
 <div class="card">
+<h3>Ferrodex</h3>
+<p>6 / 5000 cartes</p>
+</div>
 
-<span class="badge legend">
-HISTOIRE
-</span>
+<div class="card">
+<h3>Métiers SNCF</h3>
+<p>2 / 150 métiers</p>
+</div>
 
-<h3>Création SNCF</h3>
+<div class="card">
+<h3>Sites SNCF</h3>
+<p>1 / 300 sites</p>
+</div>
 
-<p>
-1938
-</p>
-
+<div class="card">
+<h3>Matériels</h3>
+<p>3 / 1000 matériels</p>
 </div>
 
 </div>
 
 <footer>
 
-FERROVERSE FRANCE
-Version 2.0
+🚂 FERROVERSE FRANCE V3
+
+<br>
+
+Le patrimoine ferroviaire à collectionner
 
 </footer>
 
 </body>
+
 </html>
