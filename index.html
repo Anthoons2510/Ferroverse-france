@@ -2,137 +2,251 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>FERROVERSE FRANCE</title>
 
 <style>
+
 body{
-    margin:0;
-    background:#0f172a;
-    color:white;
-    font-family:Arial, sans-serif;
+margin:0;
+font-family:Arial,sans-serif;
+background:#0b1120;
+color:white;
 }
 
 header{
-    background:#1e3a8a;
-    padding:20px;
-    text-align:center;
+background:#1e3a8a;
+padding:20px;
 }
 
-h1{
-    margin:0;
-    color:#ffffff;
+nav{
+display:flex;
+gap:15px;
+margin-top:10px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
 }
 
 .hero{
-    padding:40px;
-    text-align:center;
+padding:40px;
+text-align:center;
 }
 
-.card-container{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:20px;
-    padding:20px;
+.stats{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.stat{
+background:#1e293b;
+padding:15px;
+border-radius:12px;
+width:180px;
+}
+
+.section-title{
+text-align:center;
+margin-top:40px;
+}
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:20px;
 }
 
 .card{
-    background:#1e293b;
-    border-radius:15px;
-    padding:20px;
-    width:250px;
-    box-shadow:0 0 15px rgba(0,0,0,0.4);
+background:#1e293b;
+border-radius:15px;
+padding:20px;
+width:250px;
+box-shadow:0 0 15px rgba(0,0,0,0.3);
 }
 
-.card h3{
-    margin-top:0;
-    color:#60a5fa;
+.rare{
+background:#3b82f6;
+}
+
+.epic{
+background:#8b5cf6;
+}
+
+.legend{
+background:#f59e0b;
 }
 
 .badge{
-    display:inline-block;
-    padding:5px 10px;
-    border-radius:10px;
-    background:#f59e0b;
-    color:black;
-    font-weight:bold;
+padding:5px 10px;
+border-radius:10px;
+display:inline-block;
+margin-bottom:10px;
+font-weight:bold;
 }
 
 footer{
-    text-align:center;
-    padding:20px;
-    color:#94a3b8;
+margin-top:50px;
+text-align:center;
+padding:20px;
+color:#94a3b8;
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>🚂 FERROVERSE FRANCE</h1>
-    <p>Le patrimoine ferroviaire français à collectionner</p>
+
+<h1>🚂 FERROVERSE FRANCE</h1>
+
+<nav>
+<a href="#">Accueil</a>
+<a href="#">Ferrodex</a>
+<a href="#">Régions</a>
+<a href="#">Collection</a>
+<a href="#">Histoire</a>
+</nav>
+
 </header>
 
 <section class="hero">
-    <h2>Bienvenue dans Ferroverse</h2>
 
-    <p>
-        Explorez les régions SNCF,
-        découvrez les métiers,
-        collectionnez les matériels historiques
-        et reconstruisez la mémoire ferroviaire française.
-    </p>
+<h2>Le patrimoine ferroviaire français à collectionner</h2>
 
-    <p>
-        Progression nationale :
-        <strong>0 %</strong>
-    </p>
+<p>
+Explorez les métiers SNCF, les gares,
+les technicentres, les locomotives et
+200 ans d'histoire ferroviaire.
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<h3>0%</h3>
+Progression
+</div>
+
+<div class="stat">
+<h3>6</h3>
+Cartes
+</div>
+
+<div class="stat">
+<h3>AURA</h3>
+Région de départ
+</div>
+
+</div>
+
 </section>
 
-<div class="card-container">
+<h2 class="section-title">
+🏭 Cartes découvertes
+</h2>
+
+<div class="cards">
 
 <div class="card">
-    <h3>🏭 C2MI Gerzat</h3>
-    <span class="badge">Épique</span>
-    <p>
-        Centre industriel spécialisé dans la maintenance
-        et la rénovation de composants ferroviaires.
-    </p>
+
+<span class="badge epic">
+SITE
+</span>
+
+<h3>C2MI Gerzat</h3>
+
+<p>
+Technicentre industriel spécialisé dans
+les organes ferroviaires.
+</p>
+
 </div>
 
 <div class="card">
-    <h3>⚙️ BB 26000 Sybic</h3>
-    <span class="badge">Rare</span>
-    <p>
-        Une des locomotives électriques les plus emblématiques
-        du réseau français.
-    </p>
+
+<span class="badge rare">
+MATÉRIEL
+</span>
+
+<h3>BB 26000 Sybic</h3>
+
+<p>
+Locomotive électrique emblématique.
+</p>
+
 </div>
 
 <div class="card">
-    <h3>🚄 TGV Duplex</h3>
-    <span class="badge">Légendaire</span>
-    <p>
-        Le symbole de la grande vitesse française.
-    </p>
+
+<span class="badge legend">
+TGV
+</span>
+
+<h3>TGV Duplex</h3>
+
+<p>
+Symbole de la grande vitesse française.
+</p>
+
 </div>
 
 <div class="card">
-    <h3>👨‍🔧 Technicien Bogies</h3>
-    <span class="badge">Rare</span>
-    <p>
-        Expert de la maintenance des organes roulants.
-    </p>
+
+<span class="badge rare">
+MÉTIER
+</span>
+
+<h3>Technicien Bogies</h3>
+
+<p>
+Expert de la maintenance des bogies.
+</p>
+
+</div>
+
+<div class="card">
+
+<span class="badge epic">
+INFRA
+</span>
+
+<h3>IRIS 320</h3>
+
+<p>
+Train de mesure à grande vitesse.
+</p>
+
+</div>
+
+<div class="card">
+
+<span class="badge legend">
+HISTOIRE
+</span>
+
+<h3>Création SNCF</h3>
+
+<p>
+1938
+</p>
+
 </div>
 
 </div>
 
 <footer>
-FERROVERSE FRANCE V1 • Prototype National
+
+FERROVERSE FRANCE
+Version 2.0
+
 </footer>
 
 </body>
 </html>
-
