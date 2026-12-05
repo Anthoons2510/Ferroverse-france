@@ -34,8 +34,9 @@ a{color:var(--lien);text-decoration:none;font-weight:bold}
 .b-voy{background:var(--violet)}
 .b-gc{background:var(--teal)}
 .b-reseau{background:var(--bleu)}
+.b-ok{background:var(--vert);color:#06210f}
 .progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
-.fill{background:var(--vert);height:18px}
+.fill{background:var(--vert);height:18px;transition:width .3s}
 footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 @media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
@@ -47,13 +48,15 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <a href="carte-france.html">🗺️ France</a>
 <a href="aura.html">🟢 AURA</a>
 <a href="lyon.html" class="active">🚉 Lyon</a>
-<a href="engins-aura.html">🚂 Engins</a>
+<a href="engins-aura.html">🚂 Engins AURA</a>
+<a href="engins-historiques.html">🕰️ Historiques</a>
+<a href="recherche.html">🔍 Recherche</a>
 <a href="ferrodex.html">📚 Ferrodex</a>
 </nav>
 
 <header>
 <h1>🚉 Collection Lyon</h1>
-<p>Gares Part-Dieu et Perrache, Technicentre TGV, LGV Sud-Est, Lyon-Mouche.</p>
+<p>Gares Part-Dieu et Perrache, Technicentre TGV, LGV Sud-Est, Rotonde de La Mouche.</p>
 </header>
 
 <main>
@@ -69,7 +72,7 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <span class="badge b-voy">Matériel</span>
 <span class="badge b-gc">Gares</span>
 <span class="badge b-reseau">Réseau</span>
-<p><b>Rôle :</b> Gares Part-Dieu et Perrache, Technicentre TGV, LGV Sud-Est, Lyon-Mouche.</p>
+<p><b>Rôle :</b> Gares Part-Dieu et Perrache, Technicentre TGV, LGV Sud-Est, Rotonde de La Mouche.</p>
 <p><b>Adresse :</b> Gare de Lyon Part-Dieu, place Béraudier, 69003 Lyon.</p>
 <p><b>Rattachement :</b> Technicentre TGV (matériel), Infrapôle de Lyon (infra).</p>
 <p><b>Secteur couvert :</b> Lyon et alentours.</p>
@@ -80,7 +83,11 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <div class="card verrouillee"><h3>🔒 Gare de Lyon Perrache</h3></div>
 <div class="card verrouillee"><h3>🔒 Technicentre TGV</h3></div>
 <div class="card verrouillee"><h3>🔒 LGV Sud-Est</h3></div>
-<div class="card verrouillee"><h3>🔒 Lyon-Mouche</h3></div>
+<div class="card verrouillee">
+<h3>🔒 Rotonde de La Mouche</h3>
+<span class="badge b-ok">INFO CONFIRMÉE</span>
+<p>Rotonde SNCF située sur le site de La Mouche, à Lyon.</p>
+</div>
 </div>
 
 <div class="card">
