@@ -3,150 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Collection Ferroverse</title>
-
+<title>Ma Collection</title>
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
 }
-
-header{
-background:#1f3b8f;
-padding:20px;
-}
-
-main{
-padding:30px;
-max-width:1200px;
-margin:auto;
-}
-
-a{
-color:#60a5fa;
-text-decoration:none;
-font-weight:bold;
-}
-
-.cards{
-display:flex;
-flex-wrap:wrap;
-gap:20px;
-justify-content:center;
-}
-
-.card{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-width:250px;
-}
-
-.progress{
-background:#334155;
-height:20px;
-border-radius:10px;
-overflow:hidden;
-margin-top:10px;
-}
-
-.fill{
-background:#22c55e;
-height:20px;
-width:1%;
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#8b5cf6,#6d28d9);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.carte{border-left:6px solid var(--violet);transition:transform .2s}
+.carte:hover{transform:translateY(-3px)}
+.carte.debloquee{border-left-color:var(--vert)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-voy{background:var(--violet)}
+.b-infra{background:var(--bleu)}
+.b-fret{background:var(--orange);color:#000}
+.b-hist{background:var(--teal)}
+.progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
+.fill{background:var(--vert);height:18px}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
-
 </head>
-
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="collection.html" class="active">🎴 Collection</a>
+</nav>
+
 <header>
-
-<h1>🎴 Collection Ferroverse</h1>
-
-<a href="index.html">⬅ Retour à l'accueil</a>
-
+<h1>🎴 Ma Collection</h1>
+<p>Toutes les cartes que tu as débloquées, toutes régions confondues.</p>
 </header>
 
 <main>
 
-<h2>Progression Générale</h2>
-
-<p>6 cartes découvertes sur 5000</p>
-
-<div class="progress">
-<div class="fill"></div>
+<div class="card">
+<h2>📊 Progression totale</h2>
+<p>3 cartes découvertes sur 27</p>
+<div class="progress"><div class="fill" style="width:11%"></div></div>
 </div>
 
-<br>
+<div class="grid">
 
-<div class="cards">
-
-<div class="card">
-
-<h3>🏭 Collection Gerzat</h3>
-
-<p>
-
-7 cartes découvertes
-
-sur 42
-
-</p>
-
+<div class="card carte debloquee">
+<span class="badge b-infra">INFRA</span>
+<h3>Opérateur Vérificateur Levage</h3>
+<p>C2MI Gerzat.</p>
 </div>
 
-<div class="card">
-
-<h3>🚄 Collection TGV</h3>
-
-<p>
-
-1 carte découverte
-
-sur 150
-
-</p>
-
+<div class="card carte debloquee">
+<span class="badge b-infra">INFRA</span>
+<h3>U26</h3>
+<p>C2MI Gerzat.</p>
 </div>
 
-<div class="card">
-
-<h3>👷 Métiers SNCF</h3>
-
-<p>
-
-3 cartes découvertes
-
-sur 150
-
-</p>
-
+<div class="card carte debloquee">
+<span class="badge b-infra">INFRA</span>
+<h3>Optimas Caténaire</h3>
+<p>C2MI Gerzat.</p>
 </div>
 
-<div class="card">
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>Grue de Draisine</h3>
+<p>C2MI Gerzat.</p>
+</div>
 
-<h3>🚦 Infrastructure</h3>
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>Nacelle Ferroviaire</h3>
+<p>C2MI Gerzat.</p>
+</div>
 
-<p>
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>Règle GEISMAR</h3>
+<p>C2MI Gerzat.</p>
+</div>
 
-2 cartes découvertes
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>Avertisseur Sonore GP</h3>
+<p>C2MI Gerzat.</p>
+</div>
 
-sur 600
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>Atelier C2MI</h3>
+<p>C2MI Gerzat.</p>
+</div>
 
-</p>
+<div class="card carte">
+<span class="badge b-voy">MATÉRIEL</span>
+<h3>Technicentre TER AURA</h3>
+<p>Clermont-Ferrand.</p>
+</div>
 
+<div class="card carte">
+<span class="badge b-gc">GARES</span>
+<h3>Gare de Clermont-Ferrand</h3>
+<p>Clermont-Ferrand.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>Infrapôle Auvergne-Nivernais</h3>
+<p>Clermont-Ferrand.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-voy">MATÉRIEL</span>
+<h3>Regiolis</h3>
+<p>Clermont-Ferrand.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-gc">GARES</span>
+<h3>Gare de Lyon Part-Dieu</h3>
+<p>Lyon.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-gc">GARES</span>
+<h3>Gare de Lyon Perrache</h3>
+<p>Lyon.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-voy">MATÉRIEL</span>
+<h3>Technicentre TGV</h3>
+<p>Lyon.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>LGV Sud-Est</h3>
+<p>Lyon.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>Lyon-Mouche</h3>
+<p>Lyon.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-voy">MATÉRIEL</span>
+<h3>Technicentre AURA</h3>
+<p>Vénissieux.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-fret">FRET</span>
+<h3>Triage de Vénissieux</h3>
+<p>Vénissieux.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-fret">FRET</span>
+<h3>Transport combiné</h3>
+<p>Vénissieux.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-gc">GARES</span>
+<h3>Gare de Vénissieux</h3>
+<p>Vénissieux.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-voy">MATÉRIEL</span>
+<h3>Technicentre AURA</h3>
+<p>Chambéry.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-gc">GARES</span>
+<h3>Gare de Chambéry – Challes-les-Eaux</h3>
+<p>Chambéry.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-voy">MATÉRIEL</span>
+<h3>Regiolis</h3>
+<p>Chambéry.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-gc">GARES</span>
+<h3>Gare d'Ambérieu-en-Bugey</h3>
+<p>Ambérieu-en-Bugey.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>Nœud ferroviaire</h3>
+<p>Ambérieu-en-Bugey.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-fret">FRET</span>
+<h3>Ancien chantier matériel fret</h3>
+<p>Ambérieu-en-Bugey.</p>
+</div>
+
+<div class="card carte">
+<span class="badge b-infra">INFRA</span>
+<h3>Ligne Ambérieu – Culoz</h3>
+<p>Ambérieu-en-Bugey.</p>
 </div>
 
 </div>
 
 </main>
 
-</body>
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
 
+</body>
 </html>
