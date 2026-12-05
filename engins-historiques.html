@@ -37,6 +37,8 @@ main{max-width:1200px;margin:auto;padding:25px}
 .engin:hover{transform:translateY(-3px)}
 .engin.debloque{border-left-color:var(--vert);opacity:1}
 .engin.cache{display:none}
+.engin img{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+.engin .no-img{background:linear-gradient(135deg,#1e293b,#334155);display:flex;align-items:center;justify-content:center;height:140px;border-radius:10px;margin-bottom:10px;font-size:2rem}
 .badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
 .b-vapeur{background:#78350f}
 .b-elec{background:var(--bleu)}
@@ -60,6 +62,7 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <a href="aura.html">🟢 AURA</a>
 <a href="engins-aura.html">🚂 Engins AURA</a>
 <a href="engins-historiques.html" class="active">🕰️ Historiques</a>
+<a href="recherche.html">🔍 Recherche</a>
 <a href="ferrodex.html">📚 Ferrodex</a>
 </nav>
 
@@ -99,32 +102,32 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 
 <script>
 const engins=[
-{nom:"141 R",type:"vapeur",badge:"b-vapeur",label:"VAPEUR",desc:"Locomotive à vapeur unifiée, en service à la SNCF de 1945 à 1974.",verifie:true},
-{nom:"231 E",type:"vapeur",badge:"b-vapeur",label:"VAPEUR",desc:"Pacific de la SNCF, emblématique de l'entre-deux-guerres et de l'après-guerre.",verifie:false},
-{nom:"2D2 9100",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive électrique emblématique des années 1950, surnommée « Batteuse ».",verifie:true},
-{nom:"CC 7100",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Série de 58 locomotives livrées entre 1952 et 1955, liée à l'électrification Paris–Lyon.",verifie:true},
-{nom:"BB 9200",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Série de 92 locomotives livrées de 1957 à 1964, traction de grands trains sous 1 500 V.",verifie:true},
-{nom:"CC 6500",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive puissante mise en service à la fin des années 1960.",verifie:true},
-{nom:"BB 7200",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive à courant continu, dérivée de la famille des BB 15000/22200.",verifie:true},
-{nom:"BB 15000",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive monophasée 25 kV, livrée entre 1972 et 1978.",verifie:true},
-{nom:"BB 22200",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive bicourant, famille technique commune aux BB 7200 et BB 15000.",verifie:true},
-{nom:"BB 67000",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Locomotive diesel très répandue sur le réseau français.",verifie:false},
-{nom:"BB 67400",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Version évoluée des BB 67000.",verifie:false},
-{nom:"CC 72000",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Locomotive diesel de ligne, puissante.",verifie:false},
-{nom:"BB 75000",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Locomotive diesel moderne.",verifie:false},
-{nom:"TGV Atlantique",type:"tgv",badge:"b-tgv",label:"TGV",desc:"Rames mises en service à partir de 1989 avec la LGV Atlantique ; 105 rames construites entre 1988 et 1992.",verifie:true},
-{nom:"TGV Duplex",type:"tgv",badge:"b-tgv",label:"TGV",desc:"Rame à deux niveaux, mise en service à partir de 1995.",verifie:true},
-{nom:"TGV POS",type:"tgv",badge:"b-tgv",label:"TGV",desc:"Rame pour l'axe Paris–Alsace–Allemagne, mise en service en 2007.",verifie:true},
-{nom:"Z 2",type:"regional",badge:"b-regional",label:"RÉGIONAL",desc:"Automotrice régionale historique.",verifie:false},
-{nom:"Z 2N",type:"regional",badge:"b-regional",label:"RÉGIONAL",desc:"Automotrice régionale.",verifie:false},
-{nom:"Regiolis",type:"regional",badge:"b-regional",label:"RÉGIONAL",desc:"Automotrice régionale moderne TER.",verifie:false},
-{nom:"BB 27000",type:"fret",badge:"b-fret",label:"FRET",desc:"Locomotive électrique de fret.",verifie:false},
-{nom:"BB 37000",type:"fret",badge:"b-fret",label:"FRET",desc:"Locomotive électrique de fret.",verifie:false},
-{nom:"Prima",type:"fret",badge:"b-fret",label:"FRET",desc:"Famille de locomotives de fret modernes.",verifie:false},
-{nom:"U26",type:"infra",badge:"b-infra",label:"INFRA",desc:"Engin de maintenance de la voie.",verifie:false},
-{nom:"Optimas",type:"infra",badge:"b-infra",label:"INFRA",desc:"Engin de maintenance de la caténaire.",verifie:false},
-{nom:"IRIS 320",type:"infra",badge:"b-infra",label:"INFRA",desc:"Rame de mesure à grande vitesse.",verifie:false},
-{nom:"Mauzin",type:"infra",badge:"b-infra",label:"INFRA",desc:"Véhicule de mesure de la voie.",verifie:false}
+{nom:"141 R",type:"vapeur",badge:"b-vapeur",label:"VAPEUR",desc:"Locomotive à vapeur unifiée, en service à la SNCF de 1945 à 1974.",verifie:true,img:""},
+{nom:"231 E",type:"vapeur",badge:"b-vapeur",label:"VAPEUR",desc:"Pacific de la SNCF, emblématique de l'entre-deux-guerres et de l'après-guerre.",verifie:false,img:""},
+{nom:"2D2 9100",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive électrique emblématique des années 1950, surnommée « Batteuse ».",verifie:true,img:""},
+{nom:"CC 7100",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Série de 58 locomotives livrées entre 1952 et 1955, liée à l'électrification Paris–Lyon.",verifie:true,img:""},
+{nom:"BB 9200",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Série de 92 locomotives livrées de 1957 à 1964, traction de grands trains sous 1 500 V.",verifie:true,img:""},
+{nom:"CC 6500",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive puissante mise en service à la fin des années 1960.",verifie:true,img:""},
+{nom:"BB 7200",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive à courant continu, dérivée de la famille des BB 15000/22200.",verifie:true,img:""},
+{nom:"BB 15000",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive monophasée 25 kV, livrée entre 1972 et 1978.",verifie:true,img:""},
+{nom:"BB 22200",type:"elec",badge:"b-elec",label:"ÉLECTRIQUE",desc:"Locomotive bicourant, famille technique commune aux BB 7200 et BB 15000.",verifie:true,img:"https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/d99bae6d-3193-5d30-9e8f-c30cfec30d94/7a3ad870-d715-54a1-8a3c-9462a6a92d23.jpg"},
+{nom:"BB 67000",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Locomotive diesel très répandue sur le réseau français.",verifie:false,img:""},
+{nom:"BB 67400",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Version évoluée des BB 67000.",verifie:false,img:""},
+{nom:"CC 72000",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Locomotive diesel de ligne, puissante.",verifie:false,img:""},
+{nom:"BB 75000",type:"diesel",badge:"b-diesel",label:"DIESEL",desc:"Locomotive diesel moderne.",verifie:false,img:""},
+{nom:"TGV Atlantique",type:"tgv",badge:"b-tgv",label:"TGV",desc:"Rames mises en service à partir de 1989 avec la LGV Atlantique ; 105 rames construites entre 1988 et 1992.",verifie:true,img:""},
+{nom:"TGV Duplex",type:"tgv",badge:"b-tgv",label:"TGV",desc:"Rame à deux niveaux, mise en service à partir de 1995.",verifie:true,img:""},
+{nom:"TGV POS",type:"tgv",badge:"b-tgv",label:"TGV",desc:"Rame pour l'axe Paris–Alsace–Allemagne, mise en service en 2007.",verifie:true,img:""},
+{nom:"Z 2",type:"regional",badge:"b-regional",label:"RÉGIONAL",desc:"Automotrice régionale historique.",verifie:false,img:""},
+{nom:"Z 2N",type:"regional",badge:"b-regional",label:"RÉGIONAL",desc:"Automotrice régionale.",verifie:false,img:""},
+{nom:"Regiolis",type:"regional",badge:"b-regional",label:"RÉGIONAL",desc:"Automotrice régionale moderne TER.",verifie:false,img:"https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/113dc9b2-6659-5e16-94f1-1669074c2231/3de55d8c-150e-549e-92b1-024df607b87b.jpg"},
+{nom:"BB 27000",type:"fret",badge:"b-fret",label:"FRET",desc:"Locomotive électrique de fret.",verifie:false,img:""},
+{nom:"BB 37000",type:"fret",badge:"b-fret",label:"FRET",desc:"Locomotive électrique de fret.",verifie:false,img:""},
+{nom:"Prima",type:"fret",badge:"b-fret",label:"FRET",desc:"Famille de locomotives de fret modernes.",verifie:false,img:""},
+{nom:"U26",type:"infra",badge:"b-infra",label:"INFRA",desc:"Engin de maintenance de la voie.",verifie:false,img:"https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/9f728d01-8148-5013-b5de-f46e6174c267/39d88be1-77fc-5395-af5c-59e080573918.jpg"},
+{nom:"Optimas",type:"infra",badge:"b-infra",label:"INFRA",desc:"Engin de maintenance de la caténaire.",verifie:false,img:""},
+{nom:"IRIS 320",type:"infra",badge:"b-infra",label:"INFRA",desc:"Rame de mesure à grande vitesse.",verifie:false,img:""},
+{nom:"Mauzin",type:"infra",badge:"b-infra",label:"INFRA",desc:"Véhicule de mesure de la voie.",verifie:false,img:""}
 ];
 
 let filtreActif='tous';
@@ -145,7 +148,8 @@ if(!okFiltre||!okRecherche)return;
 const estDebloque=debloquees.includes(e.nom);
 const div=document.createElement('div');
 div.className='engin'+(estDebloque?' debloque':'');
-div.innerHTML=`<span class="badge ${e.badge}">${e.label}</span><h3>${estDebloque?'✅ ':'🔒 '}${e.nom}</h3><p>${e.desc}</p>${e.verifie?'':'<p class="aconfirmer">à confirmer</p>'}`;
+const imgHtml=e.img?`<img src="${e.img}" alt="${e.nom}">`:`<div class="no-img">🚂</div>`;
+div.innerHTML=`${imgHtml}<span class="badge ${e.badge}">${e.label}</span><h3>${estDebloque?'✅ ':'🔒 '}${e.nom}</h3><p>${e.desc}</p>${e.verifie?'':'<p class="aconfirmer">à confirmer</p>'}`;
 grille.appendChild(div);
 });
 const n=engins.filter(e=>debloquees.includes(e.nom)).length;
