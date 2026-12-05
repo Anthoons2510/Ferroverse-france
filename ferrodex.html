@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Ferrodex National</title>
 
 <style>
@@ -20,9 +21,9 @@ padding:20px;
 }
 
 main{
-max-width:1200px;
-margin:auto;
 padding:30px;
+max-width:1400px;
+margin:auto;
 }
 
 .cards{
@@ -36,23 +37,34 @@ gap:20px;
 background:#1c2940;
 padding:20px;
 border-radius:15px;
-width:260px;
+width:250px;
 box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.locked{
+background:#111827;
+border:2px dashed #475569;
+opacity:0.8;
 }
 
 .badge{
 display:inline-block;
 padding:5px 10px;
 border-radius:10px;
+background:#3b82f6;
 font-weight:bold;
 margin-bottom:10px;
-background:#3b82f6;
+}
+
+.mythique{
+background:#f59e0b;
+color:black;
 }
 
 a{
-color:#60a5fa;
-text-decoration:none;
+color:#93c5fd;
 font-weight:bold;
+text-decoration:none;
 }
 
 </style>
@@ -71,14 +83,16 @@ font-weight:bold;
 
 <main>
 
-<h2>Cartes enregistrées</h2>
+<h2>
+Progression : 8 / 5000 cartes
+</h2>
 
 <div class="cards">
 
 <div class="card">
 <span class="badge">FER-M-0001</span>
 <h3>Conducteur TER</h3>
-<p>SNCF Voyageurs</p>
+<p>Métier SNCF Voyageurs</p>
 </div>
 
 <div class="card">
@@ -90,37 +104,49 @@ font-weight:bold;
 <div class="card">
 <span class="badge">FER-M-0003</span>
 <h3>Opérateur Vérificateur Levage</h3>
-<p>Contrôle VGP des matériels</p>
+<p>Infrastructure SNCF Réseau</p>
 </div>
 
 <div class="card">
 <span class="badge">FER-S-0001</span>
 <h3>C2MI Gerzat</h3>
-<p>Infrastructure SNCF Réseau</p>
-</div>
-
-<div class="card">
-<span class="badge">FER-T-0001</span>
-<h3>BB 26000</h3>
-<p>Locomotive Sybic</p>
-</div>
-
-<div class="card">
-<span class="badge">FER-T-0002</span>
-<h3>TGV Duplex</h3>
-<p>Grande vitesse française</p>
+<p>Maintenance Infrastructure</p>
 </div>
 
 <div class="card">
 <span class="badge">FER-I-0001</span>
-<h3>IRIS 320</h3>
-<p>Train de mesure</p>
+<h3>U26</h3>
+<p>Engin Infrastructure</p>
 </div>
 
 <div class="card">
-<span class="badge">FER-H-0001</span>
-<h3>Création SNCF</h3>
-<p>1938</p>
+<span class="badge">FER-I-0002</span>
+<h3>Optimas Caténaire</h3>
+<p>Maintenance caténaire</p>
+</div>
+
+<div class="card locked">
+<span class="badge mythique">???</span>
+<h3>CARTE INCONNUE</h3>
+<p>À découvrir</p>
+</div>
+
+<div class="card locked">
+<span class="badge mythique">???</span>
+<h3>CARTE INCONNUE</h3>
+<p>À découvrir</p>
+</div>
+
+<div class="card locked">
+<span class="badge mythique">???</span>
+<h3>CARTE INCONNUE</h3>
+<p>À découvrir</p>
+</div>
+
+<div class="card locked">
+<span class="badge mythique">???</span>
+<h3>CARTE INCONNUE</h3>
+<p>À découvrir</p>
 </div>
 
 </div>
