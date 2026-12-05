@@ -1,1 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact</title>
+<style>
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#0f766e,#115e59);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:800px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-contact{background:var(--teal)}
+form{display:flex;flex-direction:column;gap:15px}
+input,textarea{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;color:white;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+button{background:var(--teal);color:white;border:none;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
+button:hover{background:#115e59}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="contact.html" class="active">✉️ Contact</a>
+</nav>
+
+<header>
+<h1>✉️ Contact</h1>
+<p>Une question, une suggestion, une info de terrain à partager ? Écris-moi.</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🧭 À propos</h2>
+<p>Ce formulaire te permet de me contacter pour proposer une correction, une info de terrain, ou une idée d'amélioration pour FERROVERSE FRANCE.</p>
+</div>
+
+<div class="card">
+<h2>📝 Formulaire de contact</h2>
+<span class="badge b-contact">CONTACT</span>
+<form>
+<input type="text" placeholder="Ton nom" required>
+<input type="email" placeholder="Ton email" required>
+<textarea placeholder="Ton message" rows="5" required></textarea>
+<button type="submit">Envoyer</button>
+</form>
+</div>
+
+<div class="card">
+<h2>📌 À savoir</h2>
+<p>Le formulaire est statique pour l'instant, il ne fait rien. Plus tard, on pourra le brancher sur un service d'envoi d'email (Formspree, EmailJS, etc.).</p>
+</div>
+
+</main>
+
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
+</body>
+</html>
