@@ -39,6 +39,7 @@ a{color:var(--lien);text-decoration:none;font-weight:bold}
 .b-infra{background:var(--bleu)}
 .b-fret{background:var(--orange);color:#000}
 .b-hist{background:var(--teal)}
+.b-ok{background:var(--vert);color:#06210f}
 footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 @media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
@@ -49,9 +50,10 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <a href="index.html">🏠 Accueil</a>
 <a href="carte-france.html">🗺️ France</a>
 <a href="aura.html">🟢 AURA</a>
-<a href="engins-aura.html">🚂 Engins</a>
-<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="engins-aura.html">🚂 Engins AURA</a>
+<a href="engins-historiques.html">🕰️ Historiques</a>
 <a href="recherche.html" class="active">🔍 Recherche</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
 </nav>
 
 <header>
@@ -110,7 +112,7 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 </div>
 
 <div class="card fiche" data-nom="iris 320">
-<span class="badge b-voy">MATÉRIEL</span>
+<span class="badge b-infra">INFRA</span>
 <h3>IRIS 320</h3>
 <p>Train de mesure à grande vitesse.</p>
 </div>
@@ -130,86 +132,14 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 <div class="card fiche" data-nom="c2mi gerzat">
 <span class="badge b-infra">INFRA</span>
 <h3>C2MI Gerzat</h3>
-<p>Centre de maintenance du matériel de l'infra, à Gerzat (Puy-de-Dôme).</p>
+<p>Centre de maintenance du matériel de l'infra, à Gerzat (Puy-de-Dôme). Rattaché à l'Infrapôle de Lyon.</p>
 </div>
 
-<div class="card fiche" data-nom="infrapôle auvergne-nivernais">
+<div class="card fiche" data-nom="infrapôle auvergne-nivernais sncf réseau clermont-ferrand 68 avenue édouard michelin">
 <span class="badge b-infra">INFRA</span>
+<span class="badge b-ok">PARTIELLEMENT CONFIRMÉ</span>
 <h3>Infrapôle Auvergne-Nivernais</h3>
-<p>Infrapôle basé à Clermont-Ferrand, couvrant l'Auvergne et le Nivernais.</p>
+<p>Présence SNCF Réseau confirmée à Clermont-Ferrand : 68 avenue Édouard Michelin, 63100 Clermont-Ferrand (SIRET 412 280 737 13552). Le rattachement précis de ce site à l'Infrapôle Auvergne-Nivernais reste à confirmer.</p>
 </div>
 
 <div class="card fiche" data-nom="infrapôle lyon">
-<span class="badge b-infra">INFRA</span>
-<h3>Infrapôle de Lyon</h3>
-<p>Infrapôle basé à Lyon, couvrant la région lyonnaise et alentours.</p>
-</div>
-
-<div class="card fiche" data-nom="lgv sud-est">
-<span class="badge b-infra">INFRA</span>
-<h3>LGV Sud-Est</h3>
-<p>Ligne à grande vitesse reliant Paris à Lyon, mise en service en 1981.</p>
-</div>
-
-<div class="card fiche" data-nom="gare lyon part-dieu">
-<span class="badge b-hist">GARES</span>
-<h3>Gare de Lyon Part-Dieu</h3>
-<p>Principale gare de Lyon, hub majeur du réseau français.</p>
-</div>
-
-<div class="card fiche" data-nom="gare lyon perrache">
-<span class="badge b-hist">GARES</span>
-<h3>Gare de Lyon Perrache</h3>
-<p>Deuxième gare majeure de Lyon, au cœur de la ville.</p>
-</div>
-
-<div class="card fiche" data-nom="gare clermont-ferrand">
-<span class="badge b-hist">GARES</span>
-<h3>Gare de Clermont-Ferrand</h3>
-<p>Gare principale de Clermont-Ferrand, hub du Massif central.</p>
-</div>
-
-<div class="card fiche" data-nom="gare chambéry challes-les-eaux">
-<span class="badge b-hist">GARES</span>
-<h3>Gare de Chambéry – Challes-les-Eaux</h3>
-<p>Gare principale de Chambéry, en Savoie.</p>
-</div>
-
-<div class="card fiche" data-nom="gare ambérieu-en-bugey">
-<span class="badge b-hist">GARES</span>
-<h3>Gare d'Ambérieu-en-Bugey</h3>
-<p>Gare d'Ambérieu-en-Bugey, nœud ferroviaire de l'Ain.</p>
-</div>
-
-<div class="card fiche" data-nom="triage vénissieux">
-<span class="badge b-fret">FRET</span>
-<h3>Triage de Vénissieux</h3>
-<p>Triagé ferroviaire majeur, près de Lyon.</p>
-</div>
-
-<div class="card fiche" data-nom="ligne ambérieu culoz">
-<span class="badge b-infra">INFRA</span>
-<h3>Ligne Ambérieu – Culoz</h3>
-<p>Ligne ferroviaire reliant Ambérieu-en-Bugey à Culoz, dans l'Ain.</p>
-</div>
-
-</div>
-
-</main>
-
-<footer>
-<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
-</footer>
-
-<script>
-function filtrer(){
-const q=document.getElementById('q').value.toLowerCase();
-document.querySelectorAll('.fiche').forEach(f=>{
-const nom=f.dataset.nom.toLowerCase();
-f.classList.toggle('cachee',!nom.includes(q));
-});
-}
-</script>
-
-</body>
-</html>
