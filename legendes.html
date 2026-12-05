@@ -1,123 +1,134 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Légendes Ferroviaires</title>
-
+<title>Légendes</title>
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
 }
-
-header{
-background:#f59e0b;
-padding:20px;
-color:black;
-}
-
-main{
-max-width:1200px;
-margin:auto;
-padding:30px;
-}
-
-.cards{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:20px;
-}
-
-.card{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-width:280px;
-border:2px solid gold;
-}
-
-.badge{
-background:gold;
-color:black;
-padding:5px 10px;
-border-radius:10px;
-display:inline-block;
-font-weight:bold;
-margin-bottom:10px;
-}
-
-a{
-color:#60a5fa;
-text-decoration:none;
-font-weight:bold;
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#f59e0b,#b45309);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.legende{border-left:6px solid var(--orange);transition:transform .2s}
+.legende:hover{transform:translateY(-3px)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-legend{background:var(--orange);color:#000}
+.b-hist{background:var(--teal)}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
-
 </head>
-
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="legendes.html" class="active">⭐ Légendes</a>
+</nav>
+
 <header>
-
-<h1>🏆 Légendes Ferroviaires</h1>
-
-<a href="index.html">⬅ Retour à l'accueil</a>
-
+<h1>⭐ Légendes</h1>
+<p>Les locomotives, trains et événements qui ont marqué l'histoire ferroviaire française.</p>
 </header>
 
 <main>
 
-<div class="cards">
-
 <div class="card">
-<span class="badge">MYTHIQUE</span>
-<h3>BB 9004</h3>
-<p>Record historique de vitesse.</p>
+<h2>🧭 À propos</h2>
+<p>Cette page regroupe les locomotives, trains et événements emblématiques de l'histoire ferroviaire française, considérés comme des légendes.</p>
 </div>
 
-<div class="card">
-<span class="badge">MYTHIQUE</span>
-<h3>CC 7107</h3>
-<p>Locomotive légendaire du record de 1955.</p>
-</div>
+<div class="grid">
 
-<div class="card">
-<span class="badge">MYTHIQUE</span>
-<h3>241 P 17</h3>
-<p>Locomotive vapeur emblématique.</p>
-</div>
-
-<div class="card">
-<span class="badge">MYTHIQUE</span>
-<h3>TGV 001</h3>
-<p>Prototype de la révolution TGV.</p>
-</div>
-
-<div class="card">
-<span class="badge">MYTHIQUE</span>
+<div class="card legende">
+<span class="badge b-legend">LÉGENDE</span>
 <h3>IRIS 320</h3>
-<p>Train de mesure à très grande vitesse.</p>
+<p>Train de mesure à grande vitesse, utilisé pour contrôler l'état des voies à 320 km/h.</p>
 </div>
 
-<div class="card">
-<span class="badge">MYTHIQUE</span>
-<h3>Record 574,8 km/h</h3>
-<p>Record mondial sur LGV Est.</p>
+<div class="card legende">
+<span class="badge b-legend">LÉGENDE</span>
+<h3>TGV</h3>
+<p>Train à grande vitesse français, lancé en 1981, qui a révolutionné les déplacements longue distance.</p>
+</div>
+
+<div class="card legende">
+<span class="badge b-legend">LÉGENDE</span>
+<h3>Mistral</h3>
+<p>Train de luxe reliant Paris à Nice, emblématique des années 1950-1970.</p>
+</div>
+
+<div class="card legende">
+<span class="badge b-legend">LÉGENDE</span>
+<h3>Corail</h3>
+<p>Voitures de voyageurs emblématiques des années 1970-1990, avec leur livrée rouge et grise.</p>
+</div>
+
+<div class="card legende">
+<span class="badge b-legend">LÉGENDE</span>
+<h3>BB 9000</h3>
+<p>Série de locomotives électriques emblématiques des années 1950-1960.</p>
+</div>
+
+<div class="card legende">
+<span class="badge b-legend">LÉGENDE</span>
+<h3>A1AA1A 62000</h3>
+<p>Série de locomotives diesel emblématiques des années 1960-1970.</p>
+</div>
+
+<div class="card legende">
+<span class="badge b-legend">LÉGENDE</span>
+<h3>2D2 9100</h3>
+<p>Série de locomotives électriques emblématiques des années 1950-1960.</p>
+</div>
+
+<div class="card legende">
+<span class="badge b-legend">LÉGENDE</span>
+<h3>Création SNCF</h3>
+<p>1938 — création de la Société nationale des chemins de fer français.</p>
+</div>
+
+<div class="card legende">
+<span class="badge b-hist">HISTOIRE</span>
+<h3>Première ligne française</h3>
+<p>1827 — ouverture de la ligne Saint-Étienne – Andrézieux.</p>
+</div>
+
+<div class="card legende">
+<span class="badge b-hist">HISTOIRE</span>
+<h3>Première LGV</h3>
+<p>1981 — mise en service de la LGV Sud-Est (Paris – Lyon).</p>
 </div>
 
 </div>
 
 </main>
 
-</body>
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
 
+</body>
 </html>
