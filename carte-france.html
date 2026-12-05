@@ -3,195 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Carte de France Ferroverse</title>
-
+<title>Carte de France</title>
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
 }
-
-header{
-background:#1d4ed8;
-padding:20px;
-}
-
-main{
-padding:30px;
-max-width:1400px;
-margin:auto;
-}
-
-a{
-color:#93c5fd;
-font-weight:bold;
-text-decoration:none;
-}
-
-.map{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:20px;
-margin-top:30px;
-}
-
-.region{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-min-height:180px;
-}
-
-.discovered{
-border-left:8px solid #22c55e;
-}
-
-.locked{
-border-left:8px solid #ef4444;
-}
-
-.progress{
-background:#334155;
-height:18px;
-border-radius:10px;
-overflow:hidden;
-margin-top:10px;
-}
-
-.fill{
-background:#22c55e;
-height:18px;
-width:15%;
-}
-
-@media(max-width:800px){
-.map{
-grid-template-columns:1fr;
-}
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#1f3b8f,#0b2a6b);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.region{border-left:6px solid var(--vert);transition:transform .2s}
+.region:hover{transform:translateY(-3px)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-ok{background:var(--vert);color:#06210f}
+.b-wip{background:var(--orange);color:#000}
+.b-lock{background:#ef4444}
+.progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
+.fill{background:var(--vert);height:18px}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
-
 </head>
-
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html" class="active">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+</nav>
+
 <header>
-
-<h1>🗺️ France Ferroviaire</h1>
-
-<a href="index.html">⬅ Retour à l'accueil</a>
-
+<h1>🗺️ Carte de France</h1>
+<p>Choisis une région pour explorer ses sites, ses engins et ses collections.</p>
 </header>
 
 <main>
 
-<h2>Progression nationale</h2>
-
-<div class="progress">
-<div class="fill"></div>
+<div class="card">
+<h2>📊 Progression nationale</h2>
+<p>1 région active sur 13 — 27 cartes découvertes.</p>
+<div class="progress"><div class="fill" style="width:8%"></div></div>
 </div>
 
-<p>15 % du territoire découvert</p>
+<div class="grid">
 
-<div class="map">
-
-<div class="region discovered">
-
-<h3>🟢 Auvergne-Rhône-Alpes</h3>
-
-<p><a href="aura.html">📍 Voir la région AURA →</a></p>
-
-<p>
-<a href="gerzat.html">🏭 Gerzat</a>
-
-<br><br>
-
-<a href="clermont.html">🚉 Clermont-Ferrand</a>
-
-<br><br>
-
-<a href="lyon.html">🚉 Lyon</a>
-
-<br><br>
-
-<a href="venissieux.html">🚉 Vénissieux</a>
-
-<br><br>
-
-<a href="chambery.html">🚉 Chambéry</a>
-
-<br><br>
-
-<a href="amberieu.html">🚉 Ambérieu-en-Bugey</a>
-</p>
-
+<div class="card region">
+<h3><a href="aura.html">🟢 Auvergne-Rhône-Alpes</a></h3>
+<span class="badge b-ok">✅ Région active</span>
+<p>6 sites explorés : Gerzat, Clermont-Ferrand, Lyon, Vénissieux, Chambéry, Ambérieu-en-Bugey.</p>
+<p>27 cartes au total, 3 découvertes.</p>
 </div>
 
-<div class="region locked">
-
-<h3>🔴 Île-de-France</h3>
-
-<p>
-🔒 Le Landy<br>
-🔒 Noisy-le-Sec<br>
-🔒 Achères
-</p>
-
+<div class="card region">
+<h3>🔵 Île-de-France</h3>
+<span class="badge b-wip">🟡 À venir</span>
+<p>Paris, gares majeures, technicentres, fret.</p>
 </div>
 
-<div class="region locked">
-
-<h3>🔴 Grand Est</h3>
-
-<p>
-🔒 Bischheim<br>
-🔒 Strasbourg
-</p>
-
+<div class="card region">
+<h3>🟠 Provence-Alpes-Côte d'Azur</h3>
+<span class="badge b-wip">🟡 À venir</span>
+<p>Marseille, Nice, Toulon, lignes du sud.</p>
 </div>
 
-<div class="region locked">
-
-<h3>🔴 Hauts-de-France</h3>
-
-<p>
-🔒 Hellemmes<br>
-🔒 Lille
-</p>
-
+<div class="card region">
+<h3>🟣 Occitanie</h3>
+<span class="badge b-wip">🟡 À venir</span>
+<p>Toulouse, Montpellier, Bordeaux, lignes du sud-ouest.</p>
 </div>
 
-<div class="region locked">
-
-<h3>🔴 PACA</h3>
-
-<p>
-🔒 Marseille<br>
-🔒 Nice
-</p>
-
+<div class="card region">
+<h3>🟤 Nouvelle-Aquitaine</h3>
+<span class="badge b-wip">🟡 À venir</span>
+<p>Bordeaux, Limoges, Poitiers, littoral atlantique.</p>
 </div>
 
-<div class="region locked">
-
-<h3>🔴 Nouvelle-Aquitaine</h3>
-
-<p>
-🔒 Bordeaux<br>
-🔒 Brive
-</p>
-
+<div class="card region">
+<h3>⚪ Bretagne</h3>
+<span class="badge b-wip">🟡 À venir</span>
+<p>Rennes, Brest, Nantes, lignes de l'ouest.</p>
 </div>
 
-</div>
-
-</main>
-
-</body>
-
-</html>
+<div class="card region">
+<h3>🟡 Pays de la Loire</h3>
+<span class="badge b-wip">🟡 À venir</span>
+<p>Nantes, Angers, Le Mans, lignes de
