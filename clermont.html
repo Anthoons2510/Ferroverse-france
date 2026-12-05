@@ -3,110 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Clermont-Ferrand - Ferroverse</title>
-
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
-}
-
-header{
-background:#2563eb;
-padding:20px;
-}
-
-main{
-max-width:1200px;
-margin:auto;
-padding:30px;
-}
-
-.card{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-margin-bottom:20px;
-}
-
-a{
-color:#93c5fd;
-text-decoration:none;
-font-weight:bold;
-}
-
+body{background:#08111f;color:white;font-family:Arial,sans-serif;margin:0}
+header{background:#2563eb;padding:20px}
+main{max-width:1200px;margin:auto;padding:30px}
+.card{background:#1c2940;padding:20px;border-radius:15px;margin-bottom:20px}
+.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.verrouillee{border-left:6px solid #ef4444;opacity:0.8}
+a{color:#93c5fd;text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-reseau{background:#1d4ed8}
+.b-voy{background:#7c3aed}
+.b-gc{background:#0f766e}
+.b-ok{background:#16a34a}
+.b-terrain{background:#f59e0b;color:#000}
 </style>
-
 </head>
-
 <body>
 
 <header>
-
 <h1>🚉 Clermont-Ferrand</h1>
-
-<a href="carte-france.html">⬅ Retour à la carte</a>
-
+<a href="aura.html">⬅ Retour à la région AURA</a>
 </header>
 
 <main>
 
 <div class="card">
-
-<h2>Présentation</h2>
-
-<p>
-
-Clermont-Ferrand constitue un nœud ferroviaire majeur
-du Massif Central.
-
-</p>
-
+<h2>Progression Clermont-Ferrand</h2>
+<p>0 carte découverte sur 4</p>
 </div>
 
 <div class="card">
+<h2>📍 Fiche du site</h2>
+<p>Clermont-Ferrand (Puy-de-Dôme, AURA) est un nœud ferroviaire du Massif Central, sans TGV : la ville vit des Intercités vers Paris-Bercy et des TER régionaux.</p>
 
-<h2>Sites associés</h2>
+<p><span class="badge b-voy">SNCF Voyageurs</span><span class="badge b-ok">✅ Confirmé</span><br>
+<b>Technicentre TER Auvergne-Rhône-Alpes, site de Clermont-Ferrand :</b> maintenance des trains TER (électrotechnique, manœuvres en gare). Un nouvel atelier est en construction au Brézet (3 voies sur pilotis, voie de nettoyage, 2 voies de remisage), notamment pour des rames bi-modes électricité-hydrogène.</p>
 
-<ul>
+<p><span class="badge b-gc">Gares &amp; Connexions / TER</span><span class="badge b-ok">✅ Confirmé</span><br>
+<b>Gare de Clermont-Ferrand :</b> 40 avenue de l'Union Soviétique. Autres gares : La Rotonde et La Pardieu.</p>
 
-<li>C2MI Gerzat</li>
+<p><span class="badge b-reseau">SNCF Réseau</span><span class="badge b-ok">✅ Établissement référencé</span><span class="badge b-terrain">👷 À confirmer</span><br>
+<b>Infrapôle Auvergne-Nivernais :</b> basé à Clermont-Ferrand selon une source de 2018. Nom actuel et périmètre à vérifier.</p>
 
-<li>Technicentre TER</li>
+<p><span class="badge b-terrain">👷 Lien Gerzat</span><br>
+Le C2MI de Gerzat est situé à quelques kilomètres, au nord de Clermont. Voir <a href="gerzat.html">Collection Gerzat</a>.</p>
+</div>
 
-<li>Infrastructure SNCF Réseau</li>
-
-</ul>
-
+<div class="collection">
+<div class="card verrouillee"><h3>🔒 FER-M-0501<br>Technicentre TER AURA Clermont</h3></div>
+<div class="card verrouillee"><h3>🔒 FER-M-0502<br>Atelier du Brézet</h3></div>
+<div class="card verrouillee"><h3>🔒 FER-G-0501<br>Gare de Clermont-Ferrand</h3></div>
+<div class="card verrouillee"><h3>🔒 FER-I-0501<br>Infrapôle Auvergne-Nivernais</h3></div>
 </div>
 
 <div class="card">
-
-<h2>Cartes à découvrir</h2>
-
-<ul>
-
-<li>AGC</li>
-
-<li>Régiolis</li>
-
-<li>Conducteur TER</li>
-
-<li>Technicien maintenance</li>
-
-<li>C2MI Gerzat</li>
-
-</ul>
-
+<h2>🏆 Récompense de collection</h2>
+<p>Compléter les 4 cartes pour débloquer : ⭐ Explorateur de Clermont-Ferrand</p>
 </div>
 
 </main>
-
 </body>
-
 </html>
-
