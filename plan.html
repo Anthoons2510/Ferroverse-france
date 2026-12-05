@@ -1,1 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan du site</title>
+<style>
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#0f766e,#115e59);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:800px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-plan{background:var(--teal)}
+ul{padding-left:20px}
+li{margin-bottom:8px}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="plan.html" class="active">🧭 Plan</a>
+</nav>
+
+<header>
+<h1>🧭 Plan du site</h1>
+<p>Toutes les pages de FERROVERSE FRANCE, organisées par section.</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🧭 À propos</h2>
+<span class="badge b-plan">PLAN</span>
+<p>Cette page liste toutes les pages de FERROVERSE FRANCE, organisées par section.</p>
+</div>
+
+<div class="card">
+<h2>🏠 Accueil et navigation</h2>
+<ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="carte-france.html">Carte de France</a></li>
+<li><a href="apropos.html">À propos</a></li>
+<li><a href="regles.html">Règles du jeu</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="credits.html">Crédits</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🟢 Région AURA</h2>
+<ul>
+<li><a href="aura.html">Région AURA</a></li>
+<li><a href="gerzat.html">Gerzat — C2MI</a></li>
+<li><a href="clermont.html">Clermont-Ferrand</a></li>
+<li><a href="lyon.html">Lyon</a></li>
+<li><a href="venissieux.html">Vénissieux</a></li>
+<li><a href="chambery.html">Chambéry</a></li>
+<li><a href="amberieu.html">Ambérieu-en-Bugey</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🚂 Engins et collections</h2>
+<ul>
+<li><a href="engins-aura.html">Engins AURA</a></li>
+<li><a href="collection.html">Ma Collection</a></li>
+<li><a href="boosters.html">Boosters</a></li>
+<li><a href="succes.html">Succès</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>📚 Encyclopédie</h2>
+<ul>
+<li><a href="ferrodex.html">Ferrodex</a></li>
+<li><a href="histoire.html">Histoire</a></li>
+<li><a href="legendes.html">Légendes</a></li>
+<li><a href="infrastructure.html">Infrastructure</a></li>
+</ul>
+</div>
+
+</main>
+
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
+</body>
+</html>
