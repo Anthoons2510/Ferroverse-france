@@ -1,1 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Carte de France Ferroverse</title>
+
+<style>
+
+body{
+background:#08111f;
+color:white;
+font-family:Arial,sans-serif;
+margin:0;
+}
+
+header{
+background:#1d4ed8;
+padding:20px;
+}
+
+main{
+padding:30px;
+max-width:1400px;
+margin:auto;
+}
+
+a{
+color:#93c5fd;
+font-weight:bold;
+text-decoration:none;
+}
+
+.map{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-top:30px;
+}
+
+.region{
+background:#1c2940;
+padding:20px;
+border-radius:15px;
+min-height:180px;
+}
+
+.discovered{
+border-left:8px solid #22c55e;
+}
+
+.locked{
+border-left:8px solid #ef4444;
+}
+
+.progress{
+background:#334155;
+height:18px;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.fill{
+background:#22c55e;
+height:18px;
+width:15%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🗺️ France Ferroviaire</h1>
+
+<a href="index.html">⬅ Retour à l'accueil</a>
+
+</header>
+
+<main>
+
+<h2>Progression nationale</h2>
+
+<div class="progress">
+<div class="fill"></div>
+</div>
+
+<p>15 % du territoire découvert</p>
+
+<div class="map">
+
+<div class="region discovered">
+
+<h3>🟢 Auvergne-Rhône-Alpes</h3>
+
+<p>
+Gerzat<br>
+Clermont-Ferrand<br>
+Lyon<br>
+Vénissieux<br>
+Chambéry
+</p>
+
+<a href="gerzat.html">
+Visiter Gerzat →
+</a>
+
+</div>
+
+<div class="region locked">
+
+<h3>🔴 Île-de-France</h3>
+
+<p>
+Le Landy<br>
+Noisy-le-Sec<br>
+Achères
+</p>
+
+</div>
+
+<div class="region locked">
+
+<h3>🔴 Grand Est</h3>
+
+<p>
+Bischheim<br>
+Strasbourg
+</p>
+
+</div>
+
+<div class="region locked">
+
+<h3>🔴 Hauts-de-France</h3>
+
+<p>
+Hellemmes<br>
+Lille
+</p>
+
+</div>
+
+<div class="region locked">
+
+<h3>🔴 PACA</h3>
+
+<p>
+Marseille<br>
+Nice
+</p>
+
+</div>
+
+<div class="region locked">
+
+<h3>🔴 Nouvelle-Aquitaine</h3>
+
+<p>
+Bordeaux<br>
+Brive
+</p>
+
+</div>
+
+</div>
+
+</main>
+
+</body>
+
+</html>
