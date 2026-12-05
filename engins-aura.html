@@ -27,16 +27,14 @@ h1{margin:0;font-size:2rem}
 main{max-width:1200px;margin:auto;padding:25px}
 .card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.engin{border-left:6px solid var(--bleu);transition:transform .2s}
+.engin{border-left:6px solid var(--rouge);opacity:0.8;transition:transform .2s}
 .engin:hover{transform:translateY(-3px)}
-.engin.debloque{border-left-color:var(--vert)}
+.engin.debloque{border-left-color:var(--vert);opacity:1}
 a{color:var(--lien);text-decoration:none;font-weight:bold}
 .badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
 .b-voy{background:var(--violet)}
 .b-infra{background:var(--bleu)}
 .b-fret{background:var(--orange);color:#000}
-.btn{padding:10px 18px;border-radius:10px;font-weight:bold;text-decoration:none;color:white;background:var(--bleu);display:inline-block;margin-top:10px}
-.btn:hover{background:#1e40af}
 .progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
 .fill{background:var(--vert);height:18px}
 footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
@@ -55,125 +53,18 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 
 <header>
 <h1>🚂 Engins AURA</h1>
-<p>14 cartes à collectionner — 3 découvertes.</p>
+<p>14 cartes à collectionner — <span id="compteur">0</span> découvertes.</p>
 </header>
 
 <main>
 
 <div class="card">
 <h2>📊 Progression des engins</h2>
-<p>3 cartes découvertes sur 14</p>
-<div class="progress"><div class="fill" style="width:21%"></div></div>
+<p><span id="compteur2">0</span> cartes découvertes sur 14</p>
+<div class="progress"><div class="fill" id="barre" style="width:0%"></div></div>
 </div>
 
-<div class="grid">
-
-<div class="card engin debloque" data-id="u26">
-<span class="badge b-infra">INFRA</span>
-<h3>U26</h3>
-<p>Engin emblématique Infrastructure.</p>
-<button class="btn" onclick="toggle('u26')">✅ Débloqué</button>
-</div>
-
-<div class="card engin debloque" data-id="optimas">
-<span class="badge b-infra">INFRA</span>
-<h3>Optimas Caténaire</h3>
-<p>Maintenance caténaire et travaux.</p>
-<button class="btn" onclick="toggle('optimas')">✅ Débloqué</button>
-</div>
-
-<div class="card engin debloque" data-id="grue">
-<span class="badge b-infra">INFRA</span>
-<h3>Grue de Draisine</h3>
-<p>Levage et manutention sur voie.</p>
-<button class="btn" onclick="toggle('grue')">✅ Débloqué</button>
-</div>
-
-<div class="card engin" data-id="nacelle">
-<span class="badge b-infra">INFRA</span>
-<h3>Nacelle Ferroviaire</h3>
-<p>Travaux en hauteur sur caténaire.</p>
-<button class="btn" onclick="toggle('nacelle')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis2">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis (2)</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis2')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis3">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis (3)</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis3')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis4">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis (4)</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis4')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis5">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis (5)</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis5')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis6">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis (6)</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis6')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis7">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis (7)</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis7')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis8">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis (8)</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis8')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis9">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis (9)</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis9')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="regiolis10">
-<span class="badge b-voy">MATÉRIEL</span>
-<h3>Regiolis (10)</h3>
-<p>Automotrice régionale TER AURA.</p>
-<button class="btn" onclick="toggle('regiolis10')">🔒 Verrouillé</button>
-</div>
-
-<div class="card engin" data-id="fret">
-<span class="badge b-fret">FRET</span>
-<h3>Carte Fret générique</h3>
-<p>Transport de marchandises.</p>
-<button class="btn" onclick="toggle('fret')">🔒 Verrouillé</button>
-</div>
-
-</div>
+<div class="grid" id="grille"></div>
 
 </main>
 
@@ -182,22 +73,45 @@ footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
 </footer>
 
 <script>
-function toggle(id){
-const card=document.querySelector(`[data-id="${id}"]`);
-const btn=card.querySelector('button');
-const debloque=card.classList.toggle('debloque');
-btn.textContent=debloque?'✅ Débloqué':'🔒 Verrouillé';
-let etat=JSON.parse(localStorage.getItem('enginsAURA')||'{}');
-etat[id]=debloque;
-localStorage.setItem('enginsAURA',JSON.stringify(etat));
+const engins=[
+{nom:"U26",badge:"b-infra",label:"INFRA",desc:"Engin emblématique Infrastructure."},
+{nom:"Optimas Caténaire",badge:"b-infra",label:"INFRA",desc:"Maintenance caténaire et travaux."},
+{nom:"Grue de Draisine",badge:"b-infra",label:"INFRA",desc:"Levage et manutention sur voie."},
+{nom:"Nacelle Ferroviaire",badge:"b-infra",label:"INFRA",desc:"Travaux en hauteur sur caténaire."},
+{nom:"Regiolis",badge:"b-voy",label:"MATÉRIEL",desc:"Automotrice régionale TER AURA."},
+{nom:"BB26000",badge:"b-voy",label:"MATÉRIEL",desc:"Locomotive électrique Sybic."},
+{nom:"IRIS 320",badge:"b-infra",label:"INFRA",desc:"Train de mesure à grande vitesse."},
+{nom:"Transport combiné",badge:"b-fret",label:"FRET",desc:"Transport de conteneurs et semi-remorques."},
+{nom:"Triage de Vénissieux",badge:"b-fret",label:"FRET",desc:"Triagé ferroviaire majeur, près de Lyon."},
+{nom:"LGV Sud-Est",badge:"b-infra",label:"INFRA",desc:"Ligne à grande vitesse Paris-Lyon."},
+{nom:"Ligne Ambérieu – Culoz",badge:"b-infra",label:"INFRA",desc:"Ligne ferroviaire dans l'Ain."},
+{nom:"Ligne de Culoz à Modane",badge:"b-infra",label:"INFRA",desc:"Ligne ferroviaire en Savoie."},
+{nom:"Ligne de Clermont-Ferrand à Saint-Étienne",badge:"b-infra",label:"INFRA",desc:"Ligne ferroviaire du Massif central."},
+{nom:"Création SNCF",badge:"b-infra",label:"INFRA",desc:"1938 — création de la SNCF."}
+];
+
+function getCartes(){
+try{return JSON.parse(localStorage.getItem('ferroverse_cartes'))||[]}catch(e){return[]}
 }
-window.onload=()=>{
-let etat=JSON.parse(localStorage.getItem('enginsAURA')||'{}');
-document.querySelectorAll('.engin').forEach(card=>{
-const id=card.dataset.id;
-if(etat[id]){card.classList.add('debloque');card.querySelector('button').textContent='✅ Débloqué';}
+
+function afficher(){
+const debloquees=getCartes();
+const grille=document.getElementById('grille');
+grille.innerHTML='';
+engins.forEach(e=>{
+const estDebloque=debloquees.includes(e.nom);
+const div=document.createElement('div');
+div.className='engin'+(estDebloque?' debloque':'');
+div.innerHTML=`<span class="badge ${e.badge}">${e.label}</span><h3>${estDebloque?'✅ ':'🔒 '}${e.nom}</h3><p>${e.desc}</p>`;
+grille.appendChild(div);
 });
-};
+const n=engins.filter(e=>debloquees.includes(e.nom)).length;
+document.getElementById('compteur').textContent=n;
+document.getElementById('compteur2').textContent=n;
+document.getElementById('barre').style.width=(n/14*100)+'%';
+}
+
+afficher();
 </script>
 
 </body>
