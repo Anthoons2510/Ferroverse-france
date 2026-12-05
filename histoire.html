@@ -1,109 +1,127 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Histoire du Rail Français</title>
-
+<title>Histoire</title>
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
 }
-
-header{
-background:#1f3b8f;
-padding:20px;
-}
-
-main{
-max-width:1200px;
-margin:auto;
-padding:30px;
-}
-
-.timeline{
-border-left:4px solid #3b82f6;
-margin-left:20px;
-padding-left:20px;
-}
-
-.event{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-margin-bottom:20px;
-}
-
-a{
-color:#60a5fa;
-text-decoration:none;
-font-weight:bold;
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#0f766e,#115e59);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.timeline{border-left:4px solid var(--teal);padding-left:20px;margin-left:10px}
+.event{margin-bottom:20px}
+.event h3{margin:0 0 5px}
+.event p{margin:0;color:#cbd5e1}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-hist{background:var(--teal)}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
-
 </head>
-
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="histoire.html" class="active">📜 Histoire</a>
+</nav>
+
 <header>
-
-<h1>📜 Histoire du Rail Français</h1>
-
-<a href="index.html">⬅ Retour à l'accueil</a>
-
+<h1>📜 Histoire</h1>
+<p>200 ans d'histoire ferroviaire française, des premières lignes aux TGV.</p>
 </header>
 
 <main>
 
+<div class="card">
+<h2>🧭 À propos</h2>
+<p>Cette page retrace les grandes étapes de l'histoire ferroviaire française, de la première ligne de chemin de fer aux réseaux à grande vitesse actuels.</p>
+</div>
+
+<div class="card">
+<h2>📅 Chronologie</h2>
 <div class="timeline">
 
 <div class="event">
-<h2>1827</h2>
-<p>Première ligne ferroviaire française entre Saint‑Étienne et Andrézieux.</p>
+<h3>1827 — Première ligne française</h3>
+<p>Ouverture de la ligne Saint-Étienne – Andrézieux, considérée comme la première ligne de chemin de fer française.</p>
 </div>
 
 <div class="event">
-<h2>1837</h2>
-<p>Ouverture de la ligne Paris - Saint‑Germain.</p>
+<h3>1837 — Première ligne parisienne</h3>
+<p>Ouverture de la ligne Paris – Saint-Germain-en-Laye, première ligne de chemin de fer au départ de Paris.</p>
 </div>
 
 <div class="event">
-<h2>1938</h2>
-<p>Création de la SNCF.</p>
+<h3>1842 — Loi sur les chemins de fer</h3>
+<p>Adoption de la loi organisant le réseau ferroviaire français et définissant les grandes lignes à construire.</p>
 </div>
 
 <div class="event">
-<h2>1955</h2>
-<p>Records historiques de vitesse des locomotives électriques françaises.</p>
+<h3>1850-1870 — Expansion du réseau</h3>
+<p>Construction massive de lignes dans toute la France, avec l'essor des grandes compagnies privées.</p>
 </div>
 
 <div class="event">
-<h2>1981</h2>
-<p>Mise en service du premier TGV commercial.</p>
+<h3>1883 — Création du réseau d'État</h3>
+<p>Création du réseau de l'État, qui regroupe plusieurs lignes exploitées directement par l'administration.</p>
 </div>
 
 <div class="event">
-<h2>2007</h2>
-<p>Record du monde de vitesse à 574,8 km/h.</p>
+<h3>1938 — Création de la SNCF</h3>
+<p>Création de la Société nationale des chemins de fer français (SNCF), qui regroupe les grandes compagnies privées.</p>
 </div>
 
 <div class="event">
-<h2>Aujourd'hui</h2>
-<p>TGV-M, maintenance prédictive, digitalisation et modernisation du réseau.</p>
+<h3>1981 — Lancement du TGV</h3>
+<p>Mise en service de la ligne à grande vitesse Paris – Lyon (LGV Sud-Est), première LGV française.</p>
 </div>
 
+<div class="event">
+<h3>1994 — Ouverture du tunnel sous la Manche</h3>
+<p>Ouverture du tunnel sous la Manche, reliant la France au Royaume-Uni.</p>
+</div>
+
+<div class="event">
+<h3>1997 — Création de Réseau Ferré de France (RFF)</h3>
+<p>Création de RFF, gestionnaire de l'infrastructure ferroviaire française.</p>
+</div>
+
+<div class="event">
+<h3>2015 — Fusion RFF et SNCF Infra</h3>
+<p>Fusion de RFF et SNCF Infra pour créer SNCF Réseau, gestionnaire unique de l'infrastructure.</p>
+</div>
+
+</div>
 </div>
 
 </main>
 
-</body>
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
 
+</body>
 </html>
