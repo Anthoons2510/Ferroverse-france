@@ -1,1 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Règles du jeu</title>
+<style>
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#0f766e,#115e59);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:800px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-regles{background:var(--teal)}
+ul{padding-left:20px}
+li{margin-bottom:8px}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+<a href="regles.html" class="active">📖 Règles</a>
+</nav>
+
+<header>
+<h1>📖 Règles du jeu</h1>
+<p>Comment jouer à FERROVERSE FRANCE.</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🧭 À propos</h2>
+<span class="badge b-regles">RÈGLES</span>
+<p>Cette page explique les règles de FERROVERSE FRANCE : comment explorer, collectionner, et progresser.</p>
+</div>
+
+<div class="card">
+<h2>🗺️ Explorer</h2>
+<ul>
+<li>Choisis une région sur la carte de France.</li>
+<li>Explore les sites de la région (gares, technicentres, C2MI, etc.).</li>
+<li>Débloque des cartes en visitant les sites.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🎴 Collectionner</h2>
+<ul>
+<li>Chaque site a sa propre collection de cartes.</li>
+<li>Les cartes sont classées par rareté (commune, rare, épique, légendaire).</li>
+<li>Compléter une collection débloque une récompense.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🎁 Boosters</h2>
+<ul>
+<li>Les boosters te permettent de découvrir de nouvelles cartes aléatoirement.</li>
+<li>Chaque booster contient un certain nombre de cartes, avec des raretés différentes.</li>
+<li>Les boosters sont classés par rareté (commun, rare, épique, légendaire).</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🏆 Succès</h2>
+<ul>
+<li>Les succès récompensent ta progression.</li>
+<li>Certains sont liés à l'exploration de sites, d'autres à la collection de cartes.</li>
+<li>Les succès sont classés par rareté (commun, rare, épique, légendaire).</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🧭 À savoir</h2>
+<ul>
+<li>Le découpage de l'infra (SNCF Réseau) n'est pas le même que celui du matériel et des voyageurs.</li>
+<li>Un site peut donc dépendre d'une entité située dans une autre ville ou un autre département.</li>
+<li>Les infos de terrain non vérifiées sont marquées « à confirmer » ou « info de terrain ».</li>
+</ul>
+</div>
+
+</main>
+
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
+</body>
+</html>
