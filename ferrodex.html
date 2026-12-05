@@ -3,156 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Ferrodex National</title>
-
+<title>Ferrodex</title>
 <style>
-
-body{
-background:#08111f;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
 }
-
-header{
-background:#1f3b8f;
-padding:20px;
-}
-
-main{
-padding:30px;
-max-width:1400px;
-margin:auto;
-}
-
-.cards{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:20px;
-}
-
-.card{
-background:#1c2940;
-padding:20px;
-border-radius:15px;
-width:250px;
-box-shadow:0 0 15px rgba(0,0,0,0.3);
-}
-
-.locked{
-background:#111827;
-border:2px dashed #475569;
-opacity:0.8;
-}
-
-.badge{
-display:inline-block;
-padding:5px 10px;
-border-radius:10px;
-background:#3b82f6;
-font-weight:bold;
-margin-bottom:10px;
-}
-
-.mythique{
-background:#f59e0b;
-color:black;
-}
-
-a{
-color:#93c5fd;
-font-weight:bold;
-text-decoration:none;
-}
-
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#0f766e,#115e59);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.fiche{border-left:6px solid var(--teal);transition:transform .2s}
+.fiche:hover{transform:translateY(-3px)}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
+.b-voy{background:var(--violet)}
+.b-infra{background:var(--bleu)}
+.b-fret{background:var(--orange);color:#000}
+.b-hist{background:var(--teal)}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
-
 </head>
-
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html" class="active">📚 Ferrodex</a>
+</nav>
+
 <header>
-
-<h1>📚 FERRODEX NATIONAL</h1>
-
-<a href="index.html">⬅ Retour à l'accueil</a>
-
+<h1>📚 Ferrodex</h1>
+<p>Encyclopédie des engins, sites et histoires ferroviaires.</p>
 </header>
 
 <main>
 
-<h2>
-Progression : 8 / 5000 cartes
-</h2>
-
-<div class="cards">
-
 <div class="card">
-<span class="badge">FER-M-0001</span>
-<h3>Conducteur TER</h3>
-<p>Métier SNCF Voyageurs</p>
+<h2>🧭 À propos</h2>
+<p>Le Ferrodex regroupe les fiches des engins, des sites et des événements ferroviaires que tu peux collectionner dans FERROVERSE FRANCE.</p>
 </div>
 
-<div class="card">
-<span class="badge">FER-M-0002</span>
-<h3>Aiguilleur</h3>
-<p>Gestion de la circulation</p>
-</div>
+<div class="grid">
 
-<div class="card">
-<span class="badge">FER-M-0003</span>
-<h3>Opérateur Vérificateur Levage</h3>
-<p>Infrastructure SNCF Réseau</p>
-</div>
-
-<div class="card">
-<span class="badge">FER-S-0001</span>
-<h3>C2MI Gerzat</h3>
-<p>Maintenance Infrastructure</p>
-</div>
-
-<div class="card">
-<span class="badge">FER-I-0001</span>
+<div class="card fiche">
+<span class="badge b-infra">INFRA</span>
 <h3>U26</h3>
-<p>Engin Infrastructure</p>
+<p>Engin emblématique Infrastructure, utilisé pour la maintenance des voies.</p>
 </div>
 
-<div class="card">
-<span class="badge">FER-I-0002</span>
+<div class="card fiche">
+<span class="badge b-infra">INFRA</span>
 <h3>Optimas Caténaire</h3>
-<p>Maintenance caténaire</p>
+<p>Engin de maintenance caténaire et travaux.</p>
 </div>
 
-<div class="card locked">
-<span class="badge mythique">???</span>
-<h3>CARTE INCONNUE</h3>
-<p>À découvrir</p>
+<div class="card fiche">
+<span class="badge b-infra">INFRA</span>
+<h3>Grue de Draisine</h3>
+<p>Engin de levage et manutention sur voie.</p>
 </div>
 
-<div class="card locked">
-<span class="badge mythique">???</span>
-<h3>CARTE INCONNUE</h3>
-<p>À découvrir</p>
+<div class="card fiche">
+<span class="badge b-infra">INFRA</span>
+<h3>Nacelle Ferroviaire</h3>
+<p>Engin de travaux en hauteur sur caténaire.</p>
 </div>
 
-<div class="card locked">
-<span class="badge mythique">???</span>
-<h3>CARTE INCONNUE</h3>
-<p>À découvrir</p>
+<div class="card fiche">
+<span class="badge b-voy">MATÉRIEL</span>
+<h3>Regiolis</h3>
+<p>Automotrice régionale TER AURA.</p>
 </div>
 
-<div class="card locked">
-<span class="badge mythique">???</span>
-<h3>CARTE INCONNUE</h3>
-<p>À découvrir</p>
+<div class="card fiche">
+<span class="badge b-voy">MATÉRIEL</span>
+<h3>BB26000</h3>
+<p>Locomotive électrique Sybic.</p>
+</div>
+
+<div class="card fiche">
+<span class="badge b-voy">MATÉRIEL</span>
+<h3>IRIS 320</h3>
+<p>Train de mesure à grande vitesse.</p>
+</div>
+
+<div class="card fiche">
+<span class="badge b-fret">FRET</span>
+<h3>Transport combiné</h3>
+<p>Transport de conteneurs et semi-remorques sur rail.</p>
+</div>
+
+<div class="card fiche">
+<span class="badge b-hist">HISTOIRE</span>
+<h3>Création SNCF</h3>
+<p>1938 — création de la Société nationale des chemins de fer français.</p>
 </div>
 
 </div>
 
 </main>
 
-</body>
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
 
+</body>
 </html>
