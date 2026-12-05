@@ -5,61 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Collection Chambéry</title>
 <style>
-body{background:#08111f;color:white;font-family:Arial,sans-serif;margin:0}
-header{background:#0d9488;padding:20px}
-main{max-width:1200px;margin:auto;padding:30px}
-.card{background:#1c2940;padding:20px;border-radius:15px;margin-bottom:20px}
-.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.obtenue{border-left:6px solid #22c55e}
-.verrouillee{border-left:6px solid #ef4444;opacity:0.8}
-a{color:#93c5fd;text-decoration:none;font-weight:bold}
+:root{
+--fond:#08111f;
+--carte:#1c2940;
+--texte:#ffffff;
+--lien:#93c5fd;
+--vert:#22c55e;
+--bleu:#1d4ed8;
+--violet:#8b5cf6;
+--orange:#f59e0b;
+--rouge:#ef4444;
+--teal:#0f766e;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:system-ui,Arial,sans-serif;margin:0;line-height:1.5}
+nav{background:#0f172a;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2e8f0;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:bold}
+nav a:hover{background:#1e293b}
+header{background:linear-gradient(135deg,#8b5cf6,#6d28d9);padding:40px 20px;text-align:center}
+h1{margin:0;font-size:2rem}
+main{max-width:1200px;margin:auto;padding:25px}
+.card{background:var(--carte);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.obtenue{border-left:6px solid var(--vert)}
+.verrouillee{border-left:6px solid var(--rouge);opacity:0.8}
+a{color:var(--lien);text-decoration:none;font-weight:bold}
 .badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;margin:3px 3px 3px 0}
-.b-voy{background:#7c3aed}
-.b-reseau{background:#1d4ed8}
-.b-gc{background:#0f766e}
-.b-ok{background:#16a34a}
-.b-terrain{background:#f59e0b;color:#000}
+.b-voy{background:var(--violet)}
+.b-gc{background:var(--teal)}
+.progress{background:#334155;height:18px;border-radius:10px;overflow:hidden;margin-top:10px}
+.fill{background:var(--vert);height:18px}
+footer{margin-top:40px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:600px){main{padding:15px}h1{font-size:1.6rem}}
 </style>
 </head>
 <body>
 
+<nav>
+<a href="index.html">🏠 Accueil</a>
+<a href="carte-france.html">🗺️ France</a>
+<a href="aura.html">🟢 AURA</a>
+<a href="chambery.html" class="active">🚉 Chambéry</a>
+<a href="engins-aura.html">🚂 Engins</a>
+<a href="ferrodex.html">📚 Ferrodex</a>
+</nav>
+
 <header>
 <h1>🚉 Collection Chambéry</h1>
-<a href="carte-france.html">⬅ Retour à la carte</a>
+<p>Technicentre AURA, gare Chambéry – Challes-les-Eaux.</p>
 </header>
 
 <main>
 
 <div class="card">
-<h2>Progression Chambéry</h2>
+<h2>📊 Progression Chambéry</h2>
 <p>0 carte découverte sur 3</p>
+<div class="progress"><div class="fill" style="width:0%"></div></div>
 </div>
 
 <div class="card">
-<h2>📍 Fiche du site</h2>
-<p>Chambéry (Savoie, AURA) est une porte d'entrée vers la Maurienne et l'Italie.</p>
-
-<p><span class="badge b-voy">SNCF Voyageurs</span><span class="badge b-ok">✅ Confirmé</span><br>
-<b>Technicentre Auvergne-Rhône-Alpes, site de Chambéry :</b> maintenance préventive et corrective des trains TER (dépannage, électrotechnique).</p>
-
-<p><span class="badge b-gc">Gares &amp; Connexions / TER</span><span class="badge b-ok">✅ Confirmé</span><br>
-<b>Gare de Chambéry – Challes-les-Eaux :</b> desservie par les TER AURA, avec correspondances vers Lyon, Modane et l'Italie.</p>
-
-<p><span class="badge b-reseau">SNCF Réseau</span><span class="badge b-terrain">👷 À compléter</span><br>
-Établissement infra, brigades de voie et rattachement : à confirmer.</p>
+<h2>📍 Fiche du site : Chambéry</h2>
+<span class="badge b-voy">Matériel</span>
+<span class="badge b-gc">Gares</span>
+<p><b>Rôle :</b> Technicentre AURA, gare Chambéry – Challes-les-Eaux.</p>
+<p><b>Adresse :</b> Gare de Chambéry – Challes-les-Eaux, place de la Gare, 73000 Chambéry.</p>
+<p><b>Rattachement :</b> Technicentre AURA (matériel).</p>
+<p><b>Secteur couvert :</b> Savoie et alentours.</p>
 </div>
 
 <div class="collection">
-<div class="card verrouillee"><h3>🔒 FER-M-0301<br>Technicentre AURA Chambéry</h3></div>
-<div class="card verrouillee"><h3>🔒 FER-G-0301<br>Gare de Chambéry – Challes-les-Eaux</h3></div>
-<div class="card verrouillee"><h3>🔒 FER-I-0301<br>Infra Chambéry (à renseigner)</h3></div>
+<div class="card verrouillee"><h3>🔒 Technicentre AURA</h3></div>
+<div class="card verrouillee"><h3>🔒 Gare de Chambéry – Challes-les-Eaux</h3></div>
+<div class="card verrouillee"><h3>🔒 Regiolis</h3></div>
 </div>
 
 <div class="card">
 <h2>🏆 Récompense de collection</h2>
-<p>Compléter les 3 cartes pour débloquer : ⭐ Explorateur de Chambéry</p>
+<p>Compléter les 3 cartes pour débloquer : ⭐ Maître de Chambéry</p>
 </div>
 
 </main>
+
+<footer>
+<p>FERROVERSE FRANCE — projet de collection ferroviaire.</p>
+</footer>
+
 </body>
 </html>
